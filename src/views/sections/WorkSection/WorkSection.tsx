@@ -6,7 +6,7 @@ import {
   useScroll,
 } from "@/lib/motion";
 import { Section } from "@/components/layout/Section/Section";
-import { RevealText } from "@/components/motion/RevealText/RevealText";
+import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
 import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
 import { sitePlateFor } from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
@@ -79,14 +79,10 @@ export const WorkSection: React.FC = () => {
 
   return (
     // Not a stacked chapter: rows expand in place, so the section must not pin
-    <Section id="work" label="Experience" tone="deep">
+    <Section id="work" tone="deep">
+      <OutlineHeading>Experience</OutlineHeading>
       <div className={styles.layout}>
         <div className={styles.aside}>
-          <RevealText
-            as="h2"
-            className={styles.heading}
-            lines={["Where I've", <em key="w">worked.</em>]}
-          />
           <p className={styles.lede}>
             {experiences.length} roles in AI, full-stack and production
             engineering.

@@ -8,6 +8,7 @@ import styles from "./Header.module.css";
 /** Same names, same order as the section eyebrows on the home page */
 export const NAV_LINKS = [
   { id: "about", label: "About" },
+  { id: "services", label: "Services" },
   { id: "projects", label: "Projects" },
   { id: "work", label: "Experience" },
   { id: "stack", label: "Skills" },

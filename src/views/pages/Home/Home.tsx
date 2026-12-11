@@ -5,7 +5,7 @@ import { AboutSection } from "@/views/sections/AboutSection/AboutSection";
 import { ProjectsSection } from "@/views/sections/ProjectsSection/ProjectsSection";
 import { WorkSection } from "@/views/sections/WorkSection/WorkSection";
 import { CredentialsSection } from "@/views/sections/CredentialsSection/CredentialsSection";
-import { AtlasSection } from "@/views/sections/AtlasSection/AtlasSection";
+import { ServicesSection } from "@/views/sections/ServicesSection/ServicesSection";
 import { StackSection } from "@/views/sections/StackSection/StackSection";
 import { ContactSection } from "@/views/sections/ContactSection/ContactSection";
 import { useSEO } from "@/hooks/useSEO";
@@ -34,10 +34,10 @@ export const Home: React.FC = () => {
     <>
       <HeroSection />
       <AboutSection />
+      <ServicesSection />
       <ProjectsSection />
       <WorkSection />
       <CredentialsSection />
-      <AtlasSection />
       <StackSection />
       <ContactSection />
     </>

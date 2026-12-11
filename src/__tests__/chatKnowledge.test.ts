@@ -28,7 +28,6 @@ describe("Kobi FAQ routing", () => {
     ["Where is he based?", "location"],
     ["What certifications does he have?", "certifications"],
     ["What languages does he speak?", "spoken"],
-    ["What is the hardware atlas?", "atlas"],
     ["How was this site built?", "site"],
     ["Does he build mobile apps?", "mobile"],
     ["hi", "greeting"],
@@ -48,7 +47,7 @@ describe("Kobi FAQ routing", () => {
 
   test("never mentions the retired Australian-atlas theme", () => {
     const all = [
-      "What is the hardware atlas?",
+      "What services does he offer?",
       "Show me recent projects",
       "How was this site built?",
     ].map((q) => matchLocal(profile, q)!.reply.toLowerCase());

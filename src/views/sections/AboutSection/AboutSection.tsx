@@ -1,47 +1,18 @@
-import React from "react";
-import { motion } from "@/lib/motion";
+import React, { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "@/lib/motion";
 import { Section } from "@/components/layout/Section/Section";
-import { RevealMedia } from "@/components/motion/RevealMedia/RevealMedia";
-import { RevealText } from "@/components/motion/RevealText/RevealText";
+import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
 import { ScrollWords } from "@/components/motion/ScrollWords/ScrollWords";
 import { CountUp } from "@/components/motion/CountUp/CountUp";
-import { FLOW_MEDIA, type FlowMediaItem } from "@/config/flowMedia";
+import { flowPoster, HARDWARE_ATLAS } from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
 import styles from "./AboutSection.module.css";
-
-const Icon: React.FC<{ d: string }> = ({ d }) => (
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-    <path
-      d={d}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const DISCIPLINES = [
-  {
-    title: "AI applications",
-    desc: "Production LLM chatbots and summarisation — structured prompts, validated output.",
-    tools: ["Python", "LLM APIs", "Prompt engineering", "TensorFlow"],
-    icon: "M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0",
-  },
-  {
-    title: "Full-stack platforms",
-    desc: "Responsive web apps with clean APIs and reusable UI.",
-    tools: ["React", "TypeScript", "Node.js", "MongoDB"],
-    icon: "M3 5h18v11H3zM8 21h8M12 16v5M7 9l2 2-2 2M11 13h4",
-  },
-  {
-    title: "Production engineering",
-    desc: "Design to release — architecture, testing and code review.",
-    tools: ["Git", "CI/CD", "Agile", "SOLID"],
-    icon: "M4 7l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4",
-  },
-];
 
 const DEFAULT_STATS = [
   { value: 5, suffix: "+", label: "Years building" },
@@ -50,8 +21,68 @@ const DEFAULT_STATS = [
   { value: 8, suffix: "+", label: "Stacks in practice" },
 ];
 
+/** Floating "objects" around the heading — each drifts at its own speed */
+const OBJECTS = [
+  {
+    src: flowPoster(HARDWARE_ATLAS[0]),
+    cls: "objA",
+    from: 70,
+    to: -70,
+    rot: -8,
+  },
+  {
+    src: flowPoster(HARDWARE_ATLAS[2]),
+    cls: "objB",
+    from: -40,
+    to: 90,
+    rot: 9,
+  },
+  {
+    src: flowPoster(HARDWARE_ATLAS[5]),
+    cls: "objC",
+    from: 90,
+    to: -50,
+    rot: 6,
+  },
+  {
+    src: flowPoster(HARDWARE_ATLAS[8]),
+    cls: "objD",
+    from: -60,
+    to: 60,
+    rot: -10,
+  },
+] as const;
+
+const Floating: React.FC<{
+  progress: MotionValue<number>;
+  src: string;
+  className: string;
+  from: number;
+  to: number;
+  rot: number;
+  reduce: boolean;
+}> = ({ progress, src, className, from, to, rot, reduce }) => {
+  const y = useTransform(progress, [0, 1], [from, to]);
+  const rotate = useTransform(progress, [0, 1], [rot, -rot]);
+  return (
+    <motion.div
+      className={`${styles.obj} ${className}`}
+      style={reduce ? undefined : { y, rotate }}
+      aria-hidden="true"
+    >
+      <img src={src} alt="" loading="lazy" />
+    </motion.div>
+  );
+};
+
 export const AboutSection: React.FC = () => {
   const { profile } = useProfile();
+  const reduce = useReducedMotion() ?? false;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start end", "end start"],
+  });
 
   const bio =
     profile?.bio ??
@@ -69,16 +100,6 @@ export const AboutSection: React.FC = () => {
     .join("")
     .trim();
 
-  const portrait: FlowMediaItem = {
-    ...FLOW_MEDIA.fiberOptics,
-    id: "portrait",
-    theme: "city",
-    title: profile?.name ?? "Ricky Chen",
-    subtitle: profile?.title ?? "Fullstack & AI Engineer",
-    caption: profile?.location ?? "Sydney, Australia",
-    alt: `Portrait of ${profile?.name ?? "Ricky Chen"}`,
-  };
-
   const numericStats = (profile?.stats ?? [])
     .map((s) => ({
       value: Number(s.value),
@@ -90,69 +111,39 @@ export const AboutSection: React.FC = () => {
   const stats = numericStats.length >= 2 ? numericStats : DEFAULT_STATS;
 
   return (
-    <Section id="about" label="About" stack>
-      <ScrollWords text={statement} className={styles.statement} />
-
-      <div className={styles.grid}>
-        <div className={styles.portraitCol}>
-          <RevealMedia
-            item={portrait}
-            srcOverride={
-              profile?.avatarUrl ?? "/images/ricky-chen-portrait.png"
-            }
-            frameClassName={styles.portraitFrame}
-            parallax={10}
+    <Section id="about">
+      <div ref={stageRef} className={styles.stage}>
+        {OBJECTS.map((o) => (
+          <Floating
+            key={o.cls}
+            progress={scrollYProgress}
+            src={o.src}
+            className={styles[o.cls]}
+            from={o.from}
+            to={o.to}
+            rot={o.rot}
+            reduce={reduce}
           />
-        </div>
+        ))}
 
-        <div className={styles.textCol}>
-          <RevealText
-            as="h2"
-            className={styles.heading}
-            lines={["Engineering", <em key="e">that ships.</em>]}
-          />
-          <ol className={styles.disciplines}>
-            {DISCIPLINES.map((d, i) => (
-              <motion.li
-                key={d.title}
-                className={styles.discipline}
-                data-spotlight=""
-                data-edge=""
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.8,
-                  ease: [0.22, 1, 0.36, 1],
-                  delay: i * 0.1,
-                }}
-              >
-                <span className={styles.discIcon}>
-                  <Icon d={d.icon} />
-                </span>
-                <div>
-                  <h3 className={styles.discTitle}>{d.title}</h3>
-                  <p className={styles.discDesc}>{d.desc}</p>
-                  <ul className={styles.tools} aria-label="Tools">
-                    {d.tools.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.li>
-            ))}
-          </ol>
+        <div className={styles.center}>
+          <OutlineHeading>About me</OutlineHeading>
+          <ScrollWords text={statement} className={styles.statement} />
+          <figure className={styles.who}>
+            <img
+              src={profile?.avatarUrl ?? "/images/ricky-chen-portrait.png"}
+              alt={`Portrait of ${profile?.name ?? "Ricky Chen"}`}
+              loading="lazy"
+              width={96}
+              height={96}
+            />
+            <figcaption>
+              <strong>{profile?.name ?? "Ricky Chen"}</strong>
+              <span>{profile?.location ?? "Sydney, Australia"}</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
-
-      <RevealMedia
-        item={FLOW_MEDIA.fiberOptics}
-        frameClassName={styles.wideFrame}
-        parallax={18}
-        from="left"
-        caption
-        className={styles.wide}
-      />
 
       <div className={styles.stats}>
         {stats.map((s) => (

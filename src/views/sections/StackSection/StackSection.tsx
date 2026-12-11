@@ -3,7 +3,7 @@ import { motion } from "@/lib/motion";
 import { Section } from "@/components/layout/Section/Section";
 import { RevealMedia } from "@/components/motion/RevealMedia/RevealMedia";
 import { SkillSphere } from "@/components/ui/SkillSphere/SkillSphere";
-import { RevealText } from "@/components/motion/RevealText/RevealText";
+import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
 import { Button } from "@/components/ui/Button/Button";
 import { FLOW_MEDIA } from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
@@ -65,7 +65,8 @@ export const StackSection: React.FC = () => {
   );
 
   return (
-    <Section id="stack" label="Skills">
+    <Section id="stack">
+      <OutlineHeading>Skills</OutlineHeading>
       <div className={styles.layout}>
         <div className={styles.mediaCol}>
           <div className={styles.stage}>
@@ -91,11 +92,6 @@ export const StackSection: React.FC = () => {
         </div>
 
         <div className={styles.body}>
-          <RevealText
-            as="h2"
-            className={styles.heading}
-            lines={["Tools I", <em key="m">build with.</em>]}
-          />
           <p className={styles.lede}>What I use, and how deeply.</p>
           <p className={styles.legend} aria-hidden="true">
             {(["expert", "advanced", "intermediate"] as const).map((lvl) => (

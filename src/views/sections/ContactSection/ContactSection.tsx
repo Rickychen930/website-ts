@@ -1,44 +1,20 @@
-import React, { useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "@/lib/motion";
-import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
-import { RevealText } from "@/components/motion/RevealText/RevealText";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "@/lib/motion";
+import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
 import { Button } from "@/components/ui/Button/Button";
-import { FLOW_MEDIA } from "@/config/flowMedia";
 import { contactService } from "@/services/ContactService";
 import { useProfile } from "@/contexts";
 import { WORK_RIGHTS } from "@/config/site-defaults";
 import styles from "./ContactSection.module.css";
 
-const BG = FLOW_MEDIA.sydneyOnline;
-
 type Status = "idle" | "sending" | "sent" | "error";
 
 export const ContactSection: React.FC = () => {
   const { profile } = useProfile();
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
-
-  // Framed plate expands to full-bleed as the section scrolls in
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "start start"],
-  });
-  const clipPath = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["inset(12% 10% 12% 10%)", "inset(0% 0% 0% 0%)"],
-  );
-  const scale = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
 
   const email =
     profile?.contacts?.find((c) => c.type === "email")?.value ??
@@ -70,36 +46,17 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section
-      ref={ref}
       id="contact"
-      className={styles.section}
+      className={`${styles.section} band-sand`}
       aria-label="Contact"
       data-section="contact"
     >
-      <motion.div
-        className={styles.bg}
-        style={reduce ? undefined : { clipPath }}
-        aria-hidden="true"
-      >
-        <motion.div
-          className={styles.bgInner}
-          style={reduce ? undefined : { scale }}
-        >
-          <FlowMedia item={BG} showPendingLabel={false} />
-        </motion.div>
-        <div className={styles.scrim} />
-      </motion.div>
-
       <div className={styles.inner}>
+        <OutlineHeading className={styles.title}>
+          Let’s get in touch
+        </OutlineHeading>
+
         <div className={styles.panel}>
-          <span className={`eyebrow ${styles.eyebrow}`}>Contact</span>
-
-          <RevealText
-            as="h2"
-            className={styles.heading}
-            lines={["Let’s build", <em key="s">something great.</em>]}
-          />
-
           <p className={styles.sub}>
             Open to software engineering, AI and full-stack roles in Sydney or
             remote — and to freelance projects.

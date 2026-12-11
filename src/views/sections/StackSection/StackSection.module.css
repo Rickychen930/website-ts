@@ -1,4 +1,5 @@
 .layout {
+  margin-top: var(--space-10);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-11);

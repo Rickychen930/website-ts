@@ -1,24 +1,38 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import {
   motion,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from "@/lib/motion";
-import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
 import { Button } from "@/components/ui/Button/Button";
-import { Ribbon } from "@/components/motion/Ribbon/Ribbon";
-import { RevealText } from "@/components/motion/RevealText/RevealText";
-import { FLOW_MEDIA, STACK_NAMES } from "@/config/flowMedia";
+import {
+  flowPoster,
+  FLOW_MEDIA,
+  HARDWARE_ATLAS,
+  type FlowMediaItem,
+} from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
-import { introOffset } from "@/components/motion/CurtainTransition/intro";
 import styles from "./HeroSection.module.css";
 
-const SKY = FLOW_MEDIA.heroCircuit;
 const RESUME_PDF = "/Ricky-Chen-Resume-2026.pdf";
+const AVATAR = "/logo512.png";
 const HIGHLIGHTS = ["Ex-Samsung R&D", "MSc AI · UTS · GPA 6.63/7"];
+
+/** Colourful strip under the headline — posters only, so it stays light */
+const STRIP: readonly FlowMediaItem[] = [
+  FLOW_MEDIA.heroCircuit,
+  HARDWARE_ATLAS[0],
+  FLOW_MEDIA.serverHall,
+  HARDWARE_ATLAS[1],
+  FLOW_MEDIA.aiChip,
+  HARDWARE_ATLAS[3],
+  FLOW_MEDIA.neuralNet,
+  HARDWARE_ATLAS[5],
+  FLOW_MEDIA.sydneyOnline,
+  HARDWARE_ATLAS[7],
+];
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -37,33 +51,25 @@ const LinkedInIcon = () => (
     />
   </svg>
 );
-const DEEP = FLOW_MEDIA.serverHall;
 
 /**
- * Pinned, scroll-scrubbed journey (Web Architech "CoastalJourney" pattern):
- * the circuit board zooms in, the wordmark lifts away, then the server hall rises over
- * the lens carrying the practice statement.
+ * Poster-style hero: an oversized headline, the cartoon avatar overlapping
+ * it (and drifting against the pointer), a short intro with the main actions,
+ * and an endless strip of colourful tiles.
  */
 export const HeroSection: React.FC = () => {
   const { profile } = useProfile();
   const reduce = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  // Lenis (desktop) / the browser (touch) already ease the scroll — no extra spring
-  const p = scrollYProgress;
-
-  // Mouse parallax: the sky drifts against the pointer, the copy follows it a little
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const smx = useSpring(mx, { stiffness: 55, damping: 18, mass: 0.4 });
   const smy = useSpring(my, { stiffness: 55, damping: 18, mass: 0.4 });
-  const skyX = useTransform(smx, (v) => v * -34);
-  const skyY = useTransform(smy, (v) => v * -20);
-  const fgX = useTransform(smx, (v) => v * 12);
+  const avatarX = useTransform(smx, (v) => v * 46);
+  const avatarY = useTransform(smy, (v) => v * 26);
+  const avatarRot = useTransform(smx, (v) => v * 7);
+  const titleX = useTransform(smx, (v) => v * -14);
+
   useEffect(() => {
     if (reduce) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
@@ -76,18 +82,8 @@ export const HeroSection: React.FC = () => {
     return () => window.removeEventListener("pointermove", onMove);
   }, [reduce, mx, my]);
 
-  // Layer transforms derived from one progress value (like w26 --p/--r)
-  const skyScale = useTransform(p, [0, 1], [1, 1.38]);
-  const fgY = useTransform(p, [0, 0.6], ["0vh", "-42vh"]);
-  const fgScale = useTransform(p, [0, 0.6], [1, 0.82]);
-  const fgOpacity = useTransform(p, [0.2, 0.55], [1, 0]);
-  const cueOpacity = useTransform(p, [0, 0.12], [1, 0]);
-  const deepY = useTransform(p, [0.38, 0.78], ["112%", "0%"]);
-  const deepScale = useTransform(p, [0.38, 1], [1.2, 1]);
-  const textY = useTransform(p, [0.6, 0.95], ["40px", "0px"]);
-  const textOpacity = useTransform(p, [0.6, 0.85], [0, 1]);
-
   const name = profile?.name ?? "Ricky Chen";
+  const first = name.split(" ")[0];
   const role =
     profile?.title || "Software Engineer · AI & Full-Stack Developer";
   const tagline =
@@ -96,148 +92,115 @@ export const HeroSection: React.FC = () => {
   const socials = (profile?.contacts ?? []).filter(
     (c) => c.type === "github" || c.type === "linkedin",
   );
-
-  // Latest current role leads the proof chips — the first thing recruiters look for
   const current = (profile?.experiences ?? [])
     .filter((e) => e.isCurrent)
     .sort((a, b) => b.startDate.localeCompare(a.startDate))[0];
   const highlights = current
     ? [`Now at ${current.company}`, ...HIGHLIGHTS]
-    : [...HIGHLIGHTS, "300+ production commits"];
+    : HIGHLIGHTS;
 
   const still = (v: unknown) => (reduce ? undefined : v);
 
   return (
     <section
-      ref={ref}
       id="hero"
       className={styles.hero}
       aria-label="Introduction"
       data-section="hero"
     >
       <div className={styles.stage}>
-        {/* Sky — silicon at dawn */}
-        <motion.div
-          className={styles.sky}
-          style={still({ scale: skyScale, x: skyX, y: skyY }) as never}
-        >
-          <FlowMedia item={SKY} priority showPendingLabel={false} />
-        </motion.div>
-        <div className={styles.scrim} aria-hidden="true" />
-        <div className={styles.grain} aria-hidden="true" />
+        <span className={styles.badge}>
+          <span className={styles.statusDot} aria-hidden="true" />
+          {profile?.openToOpportunities === false ? (
+            "Based in Sydney, Australia"
+          ) : (
+            <>
+              Open to work · Sydney
+              <span className={styles.badgeMore}>
+                {" "}
+                · Full work rights Jul 2027
+              </span>
+            </>
+          )}
+        </span>
 
-        {/* Foreground — wordmark & CTAs */}
-        <motion.div
-          className={styles.fg}
-          style={
-            still({
-              x: fgX,
-              y: fgY,
-              scale: fgScale,
-              opacity: fgOpacity,
-            }) as never
-          }
-        >
-          <div className={styles.copy}>
-            <span className={styles.badge}>
-              <span className={styles.statusDot} aria-hidden="true" />
-              {profile?.openToOpportunities === false ? (
-                "Based in Sydney, Australia"
-              ) : (
-                <>
-                  Open to work · Sydney
-                  <span className={styles.badgeMore}>
-                    {" "}
-                    · Full work rights Jul 2027
-                  </span>
-                </>
-              )}
+        <div className={styles.titleWrap}>
+          <motion.h1
+            className={styles.title}
+            aria-label={`Hi, I'm ${first}. ${role}`}
+            style={still({ x: titleX }) as never}
+          >
+            <span className={styles.line} aria-hidden="true">
+              Hi, I’m
+            </span>{" "}
+            <span className={styles.line} aria-hidden="true">
+              {first}
             </span>
-            <h1 className={styles.wordmark} aria-label={`${name}, ${role}`}>
-              <RevealText
-                lines={[name]}
-                as="span"
-                immediate
-                delay={0.45 + introOffset()}
-              />
-            </h1>
-            <p className={styles.role}>{role}</p>
+          </motion.h1>
+          <motion.img
+            src={AVATAR}
+            alt=""
+            className={styles.avatar}
+            width={512}
+            height={512}
+            fetchPriority="high"
+            style={
+              still({ x: avatarX, y: avatarY, rotate: avatarRot }) as never
+            }
+          />
+        </div>
+
+        <div className={styles.row}>
+          <div className={styles.intro}>
+            <span className={styles.role}>{role}</span>
             <p className={styles.tagline}>{tagline}</p>
             <ul className={styles.proof} aria-label="Highlights">
               {highlights.map((h) => (
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <div className={styles.ctas}>
-              <Button as="a" href="#projects" variant="inverse">
-                View projects <span className={styles.arrow}>→</span>
-              </Button>
-              <Button
-                as="a"
-                href={RESUME_PDF}
-                download="Ricky-Chen-Resume.pdf"
-                variant="outlineInverse"
-              >
-                Download CV
-              </Button>
-              {socials.map((c) => (
-                <a
-                  key={c.type}
-                  href={c.value}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.social}
-                  aria-label={c.type === "github" ? "GitHub" : "LinkedIn"}
-                  data-magnetic=""
-                >
-                  {c.type === "github" ? <GitHubIcon /> : <LinkedInIcon />}
-                </a>
-              ))}
-            </div>
           </div>
-        </motion.div>
-
-        <motion.a
-          href="#about"
-          className={styles.cue}
-          style={still({ opacity: cueOpacity }) as never}
-        >
-          <span className={styles.cueLine} aria-hidden="true" />
-          Scroll to explore
-        </motion.a>
-
-        <motion.div
-          className={styles.ribbonWrap}
-          style={still({ opacity: fgOpacity }) as never}
-        >
-          <Ribbon items={STACK_NAMES} speed={38} />
-        </motion.div>
-
-        {/* Deep — the server hall rises over the lens */}
-        {!reduce && (
-          <motion.div className={styles.deep} style={{ y: deepY }}>
-            <motion.div
-              className={styles.deepMedia}
-              style={{ scale: deepScale }}
+          <div className={styles.ctas}>
+            <Button as="a" href="#projects" variant="inverse">
+              View projects <span className={styles.arrow}>→</span>
+            </Button>
+            <Button
+              as="a"
+              href={RESUME_PDF}
+              download="Ricky-Chen-Resume.pdf"
+              variant="outlineInverse"
             >
-              <FlowMedia item={DEEP} showPendingLabel={false} />
-            </motion.div>
-            <div className={styles.deepScrim} aria-hidden="true" />
-            <motion.div
-              className={styles.deepInner}
-              style={{ y: textY, opacity: textOpacity }}
-            >
-              <span className={`eyebrow ${styles.eyebrow}`}>What I do</span>
-              <h2 className={styles.deepTitle}>
-                Products people use. <em>Systems that last.</em>
-              </h2>
-              <p className={styles.deepText}>
-                AI features and full-stack platforms — designed, built and
-                shipped end to end.
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
+              Download CV
+            </Button>
+            {socials.map((c) => (
+              <a
+                key={c.type}
+                href={c.value}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.social}
+                aria-label={c.type === "github" ? "GitHub" : "LinkedIn"}
+                data-magnetic=""
+              >
+                {c.type === "github" ? <GitHubIcon /> : <LinkedInIcon />}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.strip} aria-hidden="true">
+        <div className={styles.track}>
+          {[0, 1].map((copy) => (
+            <ul key={copy} className={styles.run}>
+              {STRIP.map((item) => (
+                <li key={`${copy}-${item.id}`} className={styles.tile}>
+                  <img src={flowPoster(item)} alt="" loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </section>
   );

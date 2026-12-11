@@ -1,0 +1,32 @@
+.outline {
+  display: block;
+  position: relative;
+  margin: 0;
+  font-size: clamp(2.8rem, 12vw, 11rem);
+  font-weight: 900;
+  line-height: 0.9;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.stroke {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--text-primary);
+}
+
+.fill {
+  display: block;
+  position: absolute;
+  color: var(--text-primary);
+  inset: 0;
+  will-change: clip-path;
+}
+
+@media (width <= 640px) {
+  .stroke {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}

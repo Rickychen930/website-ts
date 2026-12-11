@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "@/lib/motion";
 import { Section } from "@/components/layout/Section/Section";
-import { RevealText } from "@/components/motion/RevealText/RevealText";
+import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
 import { useProfile } from "@/contexts";
 import styles from "./CredentialsSection.module.css";
 
@@ -62,14 +62,8 @@ export const CredentialsSection: React.FC = () => {
   if (!academics.length && !honors.length) return null;
 
   return (
-    <Section id="credentials" label="Credentials">
-      <div className={styles.head}>
-        <RevealText
-          as="h2"
-          className={styles.heading}
-          lines={["Education &", <em key="r">recognition.</em>]}
-        />
-      </div>
+    <Section id="credentials">
+      <OutlineHeading>Education</OutlineHeading>
 
       <div className={styles.grid}>
         <div className={styles.main}>
