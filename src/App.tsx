@@ -1,12 +1,6 @@
 import React, { Suspense } from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-  useLocation,
-} from "react-router-dom";
-import { ProfileProvider, ThemeProvider, AdminAuthProvider } from "@/contexts";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { ProfileProvider, ThemeProvider } from "@/contexts";
 import { Home } from "@/views/pages/Home";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
@@ -29,58 +23,6 @@ const Resume = React.lazy(() =>
 const NotFound = React.lazy(() =>
   import("@/views/pages/NotFound").then((m) => ({ default: m.NotFound })),
 );
-const AdminLogin = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminLogin })),
-);
-const AdminGuard = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminGuard })),
-);
-const AdminLayout = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminLayout })),
-);
-const AdminDashboard = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminDashboard })),
-);
-const AdminProfile = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminProfile })),
-);
-const AdminResume = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminResume })),
-);
-const AdminProjects = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminProjects })),
-);
-const AdminExperience = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminExperience })),
-);
-const AdminSkills = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminSkills })),
-);
-const AdminTestimonials = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({
-    default: m.AdminTestimonials,
-  })),
-);
-const AdminStats = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminStats })),
-);
-const AdminAcademics = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminAcademics })),
-);
-const AdminCertifications = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({
-    default: m.AdminCertifications,
-  })),
-);
-const AdminHonors = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminHonors })),
-);
-const AdminContacts = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminContacts })),
-);
-const AdminMessages = React.lazy(() =>
-  import("@/views/pages/Admin").then((m) => ({ default: m.AdminMessages })),
-);
 
 const ChatWidget = React.lazy(() =>
   import("@/components/chat").then((m) => ({ default: m.ChatWidget })),
@@ -101,43 +43,8 @@ const Spinner: React.FC = () => (
 );
 
 const AppContent: React.FC = () => {
-  const location = useLocation();
-  const isAdmin = location.pathname.startsWith("/admin");
-  useSmoothScroll(!isAdmin);
-  usePointerFx(!isAdmin);
-
-  if (isAdmin) {
-    return (
-      <Suspense fallback={<Spinner />}>
-        <Routes>
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route
-            path="/admin"
-            element={
-              <AdminGuard>
-                <AdminLayout />
-              </AdminGuard>
-            }
-          >
-            <Route index element={<Navigate to="/admin/dashboard" replace />} />
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="profile" element={<AdminProfile />} />
-            <Route path="resume" element={<AdminResume />} />
-            <Route path="projects" element={<AdminProjects />} />
-            <Route path="experience" element={<AdminExperience />} />
-            <Route path="skills" element={<AdminSkills />} />
-            <Route path="testimonials" element={<AdminTestimonials />} />
-            <Route path="stats" element={<AdminStats />} />
-            <Route path="academics" element={<AdminAcademics />} />
-            <Route path="certifications" element={<AdminCertifications />} />
-            <Route path="honors" element={<AdminHonors />} />
-            <Route path="contacts" element={<AdminContacts />} />
-            <Route path="messages" element={<AdminMessages />} />
-          </Route>
-        </Routes>
-      </Suspense>
-    );
-  }
+  useSmoothScroll();
+  usePointerFx();
 
   return (
     <>
@@ -171,11 +78,9 @@ const AppContent: React.FC = () => {
 export const App: React.FC = () => (
   <ThemeProvider>
     <ProfileProvider>
-      <AdminAuthProvider>
-        <BrowserRouter>
-          <AppContent />
-        </BrowserRouter>
-      </AdminAuthProvider>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
     </ProfileProvider>
   </ThemeProvider>
 );

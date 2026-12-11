@@ -12,7 +12,7 @@ interface ProfileContextType {
   isLoading: boolean;
   error: Error | null;
   loadProfile: () => Promise<void>;
-  /** Clear cache and refetch so UI shows latest data (e.g. after admin save) */
+  /** Clear cache and refetch so UI shows latest data */
   refetch: () => Promise<void>;
   clearError: () => void;
 }

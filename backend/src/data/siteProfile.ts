@@ -1389,6 +1389,6 @@ export const siteProfile = {
     },
   ],
   testimonials: [],
-  createdAt: "2026-12-11T11:47:23.526Z",
-  updatedAt: "2026-12-11T11:47:23.526Z",
+  createdAt: "2026-12-11T11:56:32.296Z",
+  updatedAt: "2026-12-11T11:56:32.296Z",
 };

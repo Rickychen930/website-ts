@@ -103,7 +103,7 @@ export class ProfileController {
 
 **Contexts** (`src/contexts/`)
 
-- State global (theme, profile, admin auth)
+- State global (theme, profile)
 - Provider tipis; logika berat tetap di service
 
 ---
@@ -293,7 +293,7 @@ npm run css:check     # CSS architecture
 
 ## Git & commit
 
-- Pesan commit: imperative, fokus **why** (`fix: prevent profile cache stale after admin update`)
+- Pesan commit: imperative, fokus **why** (`fix: prevent profile cache stale after content update`)
 - Jangan commit `.env`, credentials, `backend/logs/`
 - Scope kecil per PR; satu concern utama
 

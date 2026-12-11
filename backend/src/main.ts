@@ -9,9 +9,7 @@ import dotenv from "dotenv";
 import path from "path";
 import mongoose from "mongoose";
 import { connectDatabase } from "./config/database";
-import profileRoutes from "./routes/profileRoutes";
 import contactRoutes from "./routes/contactRoutes";
-import adminRoutes from "./routes/adminRoutes";
 import chatRoutes from "./routes/chatRoutes";
 import { apiLimiter } from "./middleware/rateLimiter";
 import { sanitizeInput } from "./middleware/sanitizeInput";
@@ -51,22 +49,22 @@ app.use(
       origin.trim(),
     ) || ["http://localhost:3000"],
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
   }),
 );
 
 // Body parsing with size limits to prevent DoS
 app.use(
   express.json({
-    limit: "10mb", // Limit JSON payload size
+    limit: "100kb",
     strict: true,
   }),
 );
 app.use(
   express.urlencoded({
     extended: true,
-    limit: "10mb", // Limit URL-encoded payload size
+    limit: "100kb",
     parameterLimit: 100, // Limit number of parameters
   }),
 );
@@ -84,18 +82,15 @@ app.get("/api", (req, res) => {
     version: "1.0.0",
     endpoints: {
       health: "/health",
-      profile: "/api/profile",
       contact: "/api/contact",
+      chat: "/api/chat",
     },
-    example: "/api/profile",
   });
 });
 
-// Routes (frontend uses /api/profile singular)
-app.use("/api/profile", profileRoutes);
+// Routes
 app.use("/api/contact", contactRoutes);
 app.use("/api/chat", chatRoutes);
-app.use("/api/admin", adminRoutes);
 
 // Health check
 app.get("/health", (req, res) => {
@@ -164,11 +159,6 @@ const startServer = async () => {
     console.log(`📡 API endpoints available at http://localhost:${PORT}/api`);
     console.log(`🏥 Health check: http://localhost:${PORT}/health`);
     console.log(`🌍 Environment: ${nodeEnv}`);
-    if (isDevelopment) {
-      console.log(
-        `💡 To seed database: npm run seed (ensure MONGODB_URI is set)`,
-      );
-    }
   });
 
   // Outlive nginx's keep-alive (65s) so it never reuses a socket Node already

@@ -76,12 +76,6 @@ npm start                    # Frontend (port 3000)
 npm run server:watch         # Backend (port 4000)
 ```
 
-### 4. Seed Database (Opsional)
-
-```bash
-npm run seed
-```
-
 ## Production Deployment
 
 ### Manual Deployment ke VPS

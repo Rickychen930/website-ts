@@ -204,7 +204,7 @@ sudo tail -50 /var/log/nginx/rickychen930.cloud.access.log
 
 ```bash
 # Test dari server sendiri
-curl -v http://localhost/api/profile
+curl -v http://localhost/health
 
 # Atau test health check melalui nginx
 curl -v https://rickychen930.cloud/health

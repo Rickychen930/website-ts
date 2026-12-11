@@ -15,10 +15,6 @@ dan [coding-standard.md](../coding-standard.md).
 - [PM2_NGINX_SETUP.md](./PM2_NGINX_SETUP.md)
 - [TROUBLESHOOTING_502_BAD_GATEWAY.md](./TROUBLESHOOTING_502_BAD_GATEWAY.md)
 
-## Fitur
-
-- [ADMIN_DASHBOARD.md](./ADMIN_DASHBOARD.md)
-
 ## Résumé
 
 - [resume/](./resume/) — résumé (Markdown + HTML)

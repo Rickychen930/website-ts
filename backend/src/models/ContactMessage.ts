@@ -2,17 +2,9 @@
  * Contact Message Model - Backend Mongoose Schema
  */
 
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
-export interface IContactMessage extends Document {
-  name: string;
-  email: string;
-  message: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-const ContactMessageSchema = new Schema<IContactMessage>(
+const ContactMessageSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, trim: true, lowercase: true },
@@ -31,7 +23,7 @@ const ContactMessageSchema = new Schema<IContactMessage>(
   },
 );
 
-export const ContactMessageModel = mongoose.model<IContactMessage>(
+export const ContactMessageModel = mongoose.model(
   "ContactMessage",
   ContactMessageSchema,
 );
