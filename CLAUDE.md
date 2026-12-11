@@ -6,7 +6,7 @@ Konteks proyek untuk Claude / Cursor saat mengedit **website-ts**. Baca ini sebe
 
 ## Apa proyek ini?
 
-Portfolio fullstack **TypeScript**: React 19 (port 3000) + Express 5 + MongoDB (port 4000). Arsitektur **MVC + Clean Architecture**, UI **component-based**, styling **token-driven** (tema **Circuit Night** — bahasa visual Web Architech bertema IT: navy server-room + aksen cyan/blue/violet, band Blueprint terang).
+Portfolio fullstack **TypeScript**: React 19 (port 3000) + Express 5 + MongoDB (port 4000). Arsitektur **MVC + Clean Architecture**, UI **component-based**, styling **token-driven** (tema **Monochrome** — hitam-putih murni: hitam #050505 + putih, hierarki lewat value abu-abu; band "paper" putih; foto/video di-desaturate lewat CSS di `FlowMedia`).
 
 **Owner content:** Ricky Chen — fullstack / AI engineer, Sydney.
 
@@ -54,7 +54,7 @@ backend/src/         → Express MVC mirror
 - **Single source:** `src/styles/design-tokens.css`
 - Di `*.module.css`: **hanya** `var(--…)` untuk warna, spacing, radius, shadow, font
 - **Jangan** menambah hex/rgb untuk tema di komponen
-- Default = navy server-room (dark); `.light` / `.band-sand` (Blueprint) me-remap token (jangan duplikasi palet di komponen)
+- Default = hitam (dark); `.light` / `.band-sand` (paper putih) me-remap token. **Tanpa hue**: aksen hanya abu-abu/putih (`--accent-1..4`) (jangan duplikasi palet di komponen)
 - Warna di atas foto/video: pakai token `--media-*` / `--on-media*` (tidak ikut band)
 
 ### 1b. Media (Google Flow)
