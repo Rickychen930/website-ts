@@ -1,20 +1,21 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Section } from "@/components/layout/Section/Section";
-import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
+import { SectionHead } from "@/components/layout/SectionHead/SectionHead";
 import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
-import { sitePlateFor, sitePlateForProject } from "@/config/flowMedia";
+import { sitePlateForProject } from "@/config/flowMedia";
 import { PROJECT_CATEGORY_LABEL } from "@/config/site-defaults";
 import { useProfile } from "@/contexts";
 import styles from "./ProjectsSection.module.css";
 
 const MAX_ON_HOME = 6;
+const TONES = ["paper", "ink", "grey"] as const;
 
 const yearOf = (d?: string) => (d ? new Date(d).getFullYear() : "");
 
 /**
- * Cards pile up as you scroll: each one sticks a little lower than the last,
- * so the earlier projects peek out above the current one.
+ * Case-study cards pile up as you scroll: each sticks a little lower than the
+ * last. Info on the left, the real site on the right; tones alternate.
  */
 export const ProjectsSection: React.FC = () => {
   const { profile } = useProfile();
@@ -24,7 +25,12 @@ export const ProjectsSection: React.FC = () => {
 
   return (
     <Section id="projects">
-      <OutlineHeading>Projects</OutlineHeading>
+      <SectionHead
+        title="Selected work"
+        count={all.length}
+        sub={`A product case study and ${Math.max(shown.length - 1, 0)} recent launches, each built end to end.`}
+        link={{ to: "/projects", label: `All ${all.length} projects` }}
+      />
 
       {shown.length === 0 ? (
         <p className={styles.empty}>No projects yet.</p>
@@ -34,63 +40,53 @@ export const ProjectsSection: React.FC = () => {
             <Link
               key={project.id}
               to={`/projects/${project.id}`}
-              className={styles.card}
+              className={`${styles.card} ${styles[TONES[i % TONES.length]]}`}
               style={{ "--i": i } as React.CSSProperties}
               aria-label={`${project.title} — view case study`}
             >
-              <span className={styles.bar}>
-                <span className={styles.idx}>
-                  {String(i + 1).padStart(2, "0")}
+              <span className={styles.info}>
+                <span className={styles.meta}>
+                  <span>
+                    {String(i + 1).padStart(2, "0")} /{" "}
+                    {String(shown.length).padStart(2, "0")}
+                  </span>
+                  <span>{PROJECT_CATEGORY_LABEL[project.category]}</span>
                 </span>
-                <span className={styles.cat}>
-                  {PROJECT_CATEGORY_LABEL[project.category]} ·{" "}
+                <h3 className={styles.title}>{project.title}</h3>
+                <span className={styles.sub}>
                   {yearOf(project.startDate)}
+                  {project.isActive ? " · Live" : " · Case study"}
                 </span>
-                <span className={styles.pill}>
-                  {project.isActive ? "Live project" : "Case study"}{" "}
-                  <span aria-hidden="true">↗</span>
+                <p className={styles.desc}>{project.description}</p>
+                <span className={styles.tags}>
+                  {project.technologies.slice(0, 4).map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </span>
+                <span className={styles.cta}>
+                  View case study
+                  <span className={styles.ctaArrow} aria-hidden="true">
+                    →
+                  </span>
                 </span>
               </span>
-              <span className={styles.body}>
-                <span className={styles.collage} aria-hidden="true">
-                  <span className={styles.shotA}>
-                    <FlowMedia
-                      item={sitePlateForProject(ids, project.id, project.title)}
-                      srcOverride={project.imageUrl}
-                      showPendingLabel={false}
-                    />
-                  </span>
-                  <span className={styles.shotB}>
-                    <FlowMedia
-                      item={sitePlateFor(i + 4)}
-                      srcOverride={project.mobileImageUrl}
-                      showPendingLabel={false}
-                    />
-                  </span>
-                </span>
-                <span className={styles.info}>
-                  <h3 className={styles.title}>{project.title}</h3>
-                  <p className={styles.desc}>{project.description}</p>
-                  <span className={styles.tags}>
-                    {project.technologies.slice(0, 4).map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
-                  </span>
-                </span>
+              <span className={styles.media} aria-hidden="true">
+                <FlowMedia
+                  item={sitePlateForProject(ids, project.id, project.title)}
+                  srcOverride={project.imageUrl}
+                  showPendingLabel={false}
+                />
+                {project.mobileImageUrl && (
+                  <img
+                    className={styles.phone}
+                    src={project.mobileImageUrl}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
               </span>
             </Link>
           ))}
-        </div>
-      )}
-
-      {all.length > 0 && (
-        <div className={styles.more}>
-          <Link to="/projects" className={styles.moreLink}>
-            <span>View all {all.length} projects</span>
-            <span className={styles.moreArrow} aria-hidden="true">
-              →
-            </span>
-          </Link>
         </div>
       )}
     </Section>

@@ -63,6 +63,13 @@
   --overlay-chapter: #000;
   --on-media: #fff;
   --on-media-muted: rgba(255, 255, 255, 0.78);
+  --on-media-line: rgba(255, 255, 255, 0.26);
+  --on-media-fill: rgba(255, 255, 255, 0.08);
+
+  /* Always-dark cards (hero, case-study, CTA) — not remapped by bands */
+  --ink-card: linear-gradient(150deg, #262626, #0a0a0a 70%);
+  --ink-card-solid: #0d0d0d;
+  --ink-card-glow: rgba(255, 255, 255, 0.14);
 
   /* Fixed (never remapped by bands) — chrome that sits on photography */
   --media-accent: #fff;
@@ -134,12 +141,13 @@
   --z-cursor: 999;
 
   /* Layout */
-  --container-max: 1180px;
+  --container-max: 1320px;
   --container-pad: 32px;
   --header-h: 88px;
 
   /* Typography */
   --font-display: "Archivo", "Manrope", system-ui, sans-serif;
+  --font-hero: "Big Shoulders Display", "Archivo", impact, sans-serif;
   --font-body: "Manrope", system-ui, sans-serif;
   --font-mono: "Space Mono", "IBM Plex Mono", monospace;
   --text-xs: 0.72rem;
@@ -162,10 +170,10 @@
 /* Paper palette — light theme, and white bands inside the black page */
 .light,
 .band-sand {
-  --bg-base: #fff;
-  --bg-surface: #f4f4f4;
+  --bg-base: #f2f2f2; /* paper */
+  --bg-surface: #fff;
   --bg-elevated: #e8e8e8;
-  --bg-deep: #f4f4f4;
+  --bg-deep: #ebebeb;
   --bg-inverse: #000;
   --text-primary: #000;
   --text-muted: rgba(0, 0, 0, 0.78);

@@ -1,17 +1,12 @@
-import React, { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "@/lib/motion";
+import React from "react";
 import { Section } from "@/components/layout/Section/Section";
-import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
+import { SectionHead } from "@/components/layout/SectionHead/SectionHead";
 import { ScrollWords } from "@/components/motion/ScrollWords/ScrollWords";
 import { CountUp } from "@/components/motion/CountUp/CountUp";
 import { useProfile } from "@/contexts";
 import styles from "./AboutSection.module.css";
+
+const RESUME_PDF = "/Ricky-Chen-Resume-2026.pdf";
 
 const DEFAULT_STATS = [
   { value: 5, suffix: "+", label: "Years building" },
@@ -20,79 +15,31 @@ const DEFAULT_STATS = [
   { value: 8, suffix: "+", label: "Stacks in practice" },
 ];
 
-/** Floating phone shots around the heading — each drifts at its own speed */
-const OBJECTS = [
-  {
-    cls: "objA",
-    from: 70,
-    to: -70,
-    rot: -8,
-  },
-  {
-    cls: "objB",
-    from: -40,
-    to: 90,
-    rot: 9,
-  },
-  {
-    cls: "objC",
-    from: 90,
-    to: -50,
-    rot: 6,
-  },
-  {
-    cls: "objD",
-    from: -60,
-    to: 60,
-    rot: -10,
-  },
-] as const;
-
-const Floating: React.FC<{
-  progress: MotionValue<number>;
-  src: string;
-  className: string;
-  from: number;
-  to: number;
-  rot: number;
-  reduce: boolean;
-}> = ({ progress, src, className, from, to, rot, reduce }) => {
-  const y = useTransform(progress, [0, 1], [from, to]);
-  const rotate = useTransform(progress, [0, 1], [rot, -rot]);
-  return (
-    <motion.div
-      className={`${styles.obj} ${className}`}
-      style={reduce ? undefined : { y, rotate }}
-      aria-hidden="true"
-    >
-      <img src={src} alt="" loading="lazy" />
-    </motion.div>
-  );
+const year = (d?: string) => {
+  const y = d ? new Date(d).getFullYear() : NaN;
+  return Number.isFinite(y) ? String(y) : "";
 };
 
+const period = (start: string, end?: string, current?: boolean) => {
+  const a = year(start);
+  const b = current ? "present" : year(end);
+  return a && b && a !== b ? `${a} – ${b}` : a || b;
+};
+
+/** Portrait + scroll-lit statement, stats, then a short résumé */
 export const AboutSection: React.FC = () => {
   const { profile } = useProfile();
-  const reduce = useReducedMotion() ?? false;
-  const stageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Real mobile screenshots of the shipped sites, one per floating slot
-  const shots = (profile?.projects ?? [])
-    .map((p) => p.mobileImageUrl)
-    .filter((u): u is string => !!u);
+  const name = profile?.name ?? "Ricky Chen";
+  const first = name.split(" ")[0];
 
   const bio =
     profile?.bio ??
     "I build across backend, mobile and web — from high-scale connected products to polished interfaces — applying a competitive-programming mindset to design, delivery and outcomes.";
-
   // Keep the scroll-lit statement to a readable length (first sentences)
   const statement = (bio.match(/[^.!?]+[.!?]+/g) ?? [bio])
     .reduce<string[]>(
       (acc, sent) =>
-        acc.join("").length + sent.length <= 220 || acc.length === 0
+        acc.join("").length + sent.length <= 200 || acc.length === 0
           ? [...acc, sent]
           : acc,
       [],
@@ -110,41 +57,34 @@ export const AboutSection: React.FC = () => {
     .slice(0, 4);
   const stats = numericStats.length >= 2 ? numericStats : DEFAULT_STATS;
 
+  const jobs = [...(profile?.experiences ?? [])]
+    .sort((a, b) => b.startDate.localeCompare(a.startDate))
+    .slice(0, 3);
+  const study = [...(profile?.academics ?? [])]
+    .sort((a, b) => b.startDate.localeCompare(a.startDate))
+    .slice(0, 1);
+  const tools = (profile?.technicalSkills ?? []).slice(0, 8).map((s) => s.name);
+
   return (
     <Section id="about">
-      <div ref={stageRef} className={styles.stage}>
-        {OBJECTS.map(
-          (o, i) =>
-            shots[i] && (
-              <Floating
-                key={o.cls}
-                progress={scrollYProgress}
-                src={shots[i]}
-                className={styles[o.cls]}
-                from={o.from}
-                to={o.to}
-                rot={o.rot}
-                reduce={reduce}
-              />
-            ),
-        )}
-
-        <div className={styles.center}>
-          <OutlineHeading>About me</OutlineHeading>
-          <ScrollWords text={statement} className={styles.statement} />
-          <figure className={styles.who}>
-            <img
-              src={profile?.avatarUrl ?? "/images/ricky-chen-portrait.png"}
-              alt={`Portrait of ${profile?.name ?? "Ricky Chen"}`}
-              loading="lazy"
-              width={96}
-              height={96}
-            />
-            <figcaption>
-              <strong>{profile?.name ?? "Ricky Chen"}</strong>
-              <span>{profile?.location ?? "Sydney, Australia"}</span>
-            </figcaption>
-          </figure>
+      <div className={styles.intro}>
+        <figure className={styles.portrait}>
+          <img
+            src={profile?.avatarUrl ?? "/images/ricky-chen-portrait.png"}
+            alt={`Portrait of ${name}`}
+            loading="lazy"
+          />
+        </figure>
+        <div className={styles.text}>
+          <ScrollWords
+            as="h2"
+            text={`I'm ${first}. ${statement}`}
+            className={styles.statement}
+          />
+          <p className={styles.where}>
+            {profile?.location ?? "Sydney, Australia"} · Open to on-site, hybrid
+            or remote roles.
+          </p>
         </div>
       </div>
 
@@ -157,6 +97,70 @@ export const AboutSection: React.FC = () => {
             label={s.label}
           />
         ))}
+      </div>
+
+      <SectionHead
+        title="My résumé"
+        sub="The short version: experience, education and tools, on two pages."
+      />
+      <div className={styles.resume}>
+        <div className={styles.cvCard}>
+          <span className={styles.cvName}>{name}</span>
+          <p>
+            Software engineer building AI products and full-stack platforms,
+            from LLM chatbots to production web apps.
+          </p>
+          <a
+            className={styles.cvBtn}
+            href={RESUME_PDF}
+            download="Ricky-Chen-Resume.pdf"
+          >
+            Download CV
+            <span aria-hidden="true">↓</span>
+          </a>
+          <span className={styles.cvMeta}>PDF · 2 pages · Sydney, AU</span>
+        </div>
+
+        <dl className={styles.rows}>
+          {jobs.map((j, i) => (
+            <div key={j.id} className={styles.row}>
+              <dt>{i === 0 && j.isCurrent ? "Now" : "Before"}</dt>
+              <dd>
+                <strong>
+                  {j.position}, {j.company}
+                </strong>
+                <span>{j.description.split(/(?<=[.!?])\s/)[0]}</span>
+              </dd>
+              <span className={styles.when}>
+                {period(j.startDate, j.endDate, j.isCurrent)}
+              </span>
+            </div>
+          ))}
+          {study.map((a) => (
+            <div key={a.id} className={styles.row}>
+              <dt>Education</dt>
+              <dd>
+                <strong>
+                  {a.degree} in {a.field}
+                </strong>
+                <span>{a.institution}</span>
+              </dd>
+              <span className={styles.when}>
+                {period(a.startDate, a.endDate)}
+              </span>
+            </div>
+          ))}
+          {tools.length > 0 && (
+            <div className={styles.row}>
+              <dt>Tools</dt>
+              <dd className={styles.tools}>
+                {tools.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </dd>
+            </div>
+          )}
+        </dl>
       </div>
     </Section>
   );

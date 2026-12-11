@@ -13,6 +13,11 @@ import styles from "./HeroSection.module.css";
 const RESUME_PDF = "/Ricky-Chen-Resume-2026.pdf";
 const AVATAR = "/logo512.png";
 const HIGHLIGHTS = ["Ex-Samsung R&D", "MSc AI · UTS · GPA 6.63/7"];
+const POINTS = [
+  "LLM apps & agents",
+  "Production-grade full-stack",
+  "Shipped at Samsung scale",
+];
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -33,26 +38,21 @@ const LinkedInIcon = () => (
 );
 
 /**
- * Poster-style hero: an oversized headline, the cartoon avatar overlapping
- * it (and drifting against the pointer), a short intro with the main actions,
- * and an endless strip of colourful tiles.
+ * Poster hero: one big dark card — giant name, the cartoon avatar drifting
+ * against the pointer, and an inset white panel with the intro and résumé.
  */
 export const HeroSection: React.FC = () => {
   const { profile } = useProfile();
   const reduce = useReducedMotion();
-  // Endless strip of real screenshots from the shipped sites
-  const strip = (profile?.projects ?? [])
-    .filter((p) => p.imageUrl)
-    .slice(0, 10);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const smx = useSpring(mx, { stiffness: 55, damping: 18, mass: 0.4 });
   const smy = useSpring(my, { stiffness: 55, damping: 18, mass: 0.4 });
-  const avatarX = useTransform(smx, (v) => v * 46);
-  const avatarY = useTransform(smy, (v) => v * 26);
-  const avatarRot = useTransform(smx, (v) => v * 7);
-  const titleX = useTransform(smx, (v) => v * -14);
+  const avatarX = useTransform(smx, (v) => v * 34);
+  const avatarY = useTransform(smy, (v) => v * 20);
+  const avatarRot = useTransform(smx, (v) => v * 5);
+  const nameX = useTransform(smx, (v) => v * -18);
 
   useEffect(() => {
     if (reduce) return;
@@ -70,9 +70,6 @@ export const HeroSection: React.FC = () => {
   const first = name.split(" ")[0];
   const role =
     profile?.title || "Software Engineer · AI & Full-Stack Developer";
-  const tagline =
-    profile?.heroTagline ??
-    "I build AI products and full-stack platforms — from LLM chatbots to production web apps.";
   const socials = (profile?.contacts ?? []).filter(
     (c) => c.type === "github" || c.type === "linkedin",
   );
@@ -82,6 +79,7 @@ export const HeroSection: React.FC = () => {
   const highlights = current
     ? [`Now at ${current.company}`, ...HIGHLIGHTS]
     : HIGHLIGHTS;
+  const open = profile?.openToOpportunities !== false;
 
   const still = (v: unknown) => (reduce ? undefined : v);
 
@@ -92,99 +90,93 @@ export const HeroSection: React.FC = () => {
       aria-label="Introduction"
       data-section="hero"
     >
-      <div className={styles.stage}>
-        <span className={styles.badge}>
-          <span className={styles.statusDot} aria-hidden="true" />
-          {profile?.openToOpportunities === false ? (
-            "Based in Sydney, Australia"
-          ) : (
-            <>
-              Open to work · Sydney
-              <span className={styles.badgeMore}>
-                {" "}
-                · Full work rights Jul 2027
-              </span>
-            </>
-          )}
-        </span>
+      <div className={styles.card}>
+        <motion.h1
+          className={styles.name}
+          aria-label={`${name}. ${role}`}
+          style={still({ x: nameX }) as never}
+        >
+          <span aria-hidden="true">{first}</span>
+        </motion.h1>
+        <motion.img
+          src={AVATAR}
+          alt=""
+          className={styles.avatar}
+          width={512}
+          height={512}
+          fetchPriority="high"
+          style={still({ x: avatarX, y: avatarY, rotate: avatarRot }) as never}
+        />
 
-        <div className={styles.titleWrap}>
-          <motion.h1
-            className={styles.title}
-            aria-label={`Hi, I'm ${first}. ${role}`}
-            style={still({ x: titleX }) as never}
-          >
-            <span className={styles.line} aria-hidden="true">
-              Hi, I’m
-            </span>{" "}
-            <span className={styles.line} aria-hidden="true">
-              {first}
-            </span>
-          </motion.h1>
-          <motion.img
-            src={AVATAR}
-            alt=""
-            className={styles.avatar}
-            width={512}
-            height={512}
-            fetchPriority="high"
-            style={
-              still({ x: avatarX, y: avatarY, rotate: avatarRot }) as never
-            }
-          />
-        </div>
-
-        <div className={styles.row}>
-          <div className={styles.intro}>
-            <span className={styles.role}>{role}</span>
-            <p className={styles.tagline}>{tagline}</p>
-            <ul className={styles.proof} aria-label="Highlights">
-              {highlights.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-          </div>
+        <div className={styles.bottom}>
+          <span className={styles.role}>{role}</span>
           <div className={styles.ctas}>
             <Button as="a" href="#projects" variant="inverse">
-              View projects <span className={styles.arrow}>→</span>
+              View projects <span aria-hidden="true">→</span>
             </Button>
-            <Button
-              as="a"
-              href={RESUME_PDF}
-              download="Ricky-Chen-Resume.pdf"
-              variant="outlineInverse"
-            >
-              Download CV
-            </Button>
-            {socials.map((c) => (
-              <a
-                key={c.type}
-                href={c.value}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.social}
-                aria-label={c.type === "github" ? "GitHub" : "LinkedIn"}
-                data-magnetic=""
-              >
-                {c.type === "github" ? <GitHubIcon /> : <LinkedInIcon />}
-              </a>
-            ))}
+            <a className={styles.textLink} href="#contact">
+              Get in touch
+            </a>
           </div>
+          <ul className={styles.proof} aria-label="Highlights">
+            {highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
         </div>
-      </div>
 
-      <div className={styles.strip} aria-hidden="true">
-        <div className={styles.track}>
-          {[0, 1].map((copy) => (
-            <ul key={copy} className={styles.run}>
-              {strip.map((p) => (
-                <li key={`${copy}-${p.id}`} className={styles.tile}>
-                  <img src={p.imageUrl} alt="" loading="lazy" />
-                </li>
+        <aside className={`${styles.panel} band-sand`}>
+          <p className={styles.lead}>
+            Hi, I’m <em>{first}</em>. I build <em>AI products</em> and fast
+            full-stack platforms.
+          </p>
+          <ul className={styles.points}>
+            {POINTS.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+
+          <div className={styles.cv}>
+            <span className={styles.cvLabel}>Résumé</span>
+            <div className={styles.cvCard}>
+              <strong>{name}</strong>
+              <span>{role}</span>
+              <a
+                className={styles.cvBtn}
+                href={RESUME_PDF}
+                download="Ricky-Chen-Resume.pdf"
+              >
+                Download CV
+                <span className={styles.cvArrow} aria-hidden="true">
+                  ↓
+                </span>
+              </a>
+            </div>
+            <span className={styles.cvMeta}>PDF · 2 pages</span>
+            <span className={styles.avail}>
+              <span className={styles.dot} aria-hidden="true" />
+              {open ? "Open to work" : "Based in Sydney"}
+              <small>
+                {open ? "Sydney · work rights from Jul 2027" : "Australia"}
+              </small>
+            </span>
+            <div className={styles.socials}>
+              {socials.map((c) => (
+                <a
+                  key={c.type}
+                  href={c.value}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.social}
+                  aria-label={c.type === "github" ? "GitHub" : "LinkedIn"}
+                  data-magnetic=""
+                >
+                  {c.type === "github" ? <GitHubIcon /> : <LinkedInIcon />}
+                </a>
               ))}
-            </ul>
-          ))}
-        </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

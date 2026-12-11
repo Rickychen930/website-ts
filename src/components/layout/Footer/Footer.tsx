@@ -24,6 +24,10 @@ export const Footer: React.FC = () => {
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className={styles.inner}>
+        <a href={`mailto:${email}`} className={styles.bigMail}>
+          {email}
+          <span aria-hidden="true">↗</span>
+        </a>
         <div className={styles.grid}>
           <div className={styles.col}>
             <span className="label">Explore</span>

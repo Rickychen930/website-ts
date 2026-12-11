@@ -27,10 +27,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const stored = localStorage.getItem("theme") as Theme | null;
-      // Circuit Night (dark) is the default; Blueprint (light) only when chosen
-      return stored === "light" ? "light" : "dark";
+      // Paper (light) is the default; ink (dark) only when chosen
+      return stored === "dark" ? "dark" : "light";
     } catch {
-      return "dark";
+      return "light";
     }
   });
 

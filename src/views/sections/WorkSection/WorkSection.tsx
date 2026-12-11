@@ -6,7 +6,7 @@ import {
   useScroll,
 } from "@/lib/motion";
 import { Section } from "@/components/layout/Section/Section";
-import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
+import { SectionHead } from "@/components/layout/SectionHead/SectionHead";
 import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
 import { sitePlateFor } from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
@@ -80,7 +80,10 @@ export const WorkSection: React.FC = () => {
   return (
     // Not a stacked chapter: rows expand in place, so the section must not pin
     <Section id="work" tone="deep">
-      <OutlineHeading>Experience</OutlineHeading>
+      <SectionHead
+        title="Experience"
+        sub="Where I have shipped, and what I shipped there."
+      />
       <div className={styles.layout}>
         <div className={styles.aside}>
           <p className={styles.lede}>

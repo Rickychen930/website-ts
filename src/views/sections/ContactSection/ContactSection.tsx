@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "@/lib/motion";
-import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
 import { Button } from "@/components/ui/Button/Button";
 import { contactService } from "@/services/ContactService";
 import { useProfile } from "@/contexts";
@@ -47,16 +46,15 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className={`${styles.section} band-sand`}
+      className={styles.section}
       aria-label="Contact"
       data-section="contact"
     >
       <div className={styles.inner}>
-        <OutlineHeading className={styles.title}>
-          Let’s get in touch
-        </OutlineHeading>
-
         <div className={styles.panel}>
+          <h2 className={styles.title}>
+            Your next hire starts with <em>one short email.</em>
+          </h2>
           <p className={styles.sub}>
             Open to software engineering, AI and full-stack roles in Sydney or
             remote — and to freelance projects.
@@ -178,6 +176,14 @@ export const ContactSection: React.FC = () => {
             )}
           </AnimatePresence>
         </div>
+
+        <aside className={styles.portrait} aria-hidden="true">
+          <img src="/logo512.png" alt="" loading="lazy" />
+          <span className={styles.avail}>
+            <span className={styles.dot} />
+            Available · Sydney
+          </span>
+        </aside>
       </div>
     </section>
   );

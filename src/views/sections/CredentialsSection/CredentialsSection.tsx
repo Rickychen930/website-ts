@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "@/lib/motion";
 import { Section } from "@/components/layout/Section/Section";
-import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
+import { SectionHead } from "@/components/layout/SectionHead/SectionHead";
 import { useProfile } from "@/contexts";
 import styles from "./CredentialsSection.module.css";
 
@@ -63,7 +63,7 @@ export const CredentialsSection: React.FC = () => {
 
   return (
     <Section id="credentials">
-      <OutlineHeading>Education</OutlineHeading>
+      <SectionHead title="Education" sub="Degrees, honours and certifications." />
 
       <div className={styles.grid}>
         <div className={styles.main}>

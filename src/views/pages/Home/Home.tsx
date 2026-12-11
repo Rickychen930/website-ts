@@ -1,6 +1,9 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { HeroSection } from "@/views/sections/HeroSection/HeroSection";
+import { IntroSection } from "@/views/sections/IntroSection/IntroSection";
+import { ProcessSection } from "@/views/sections/ProcessSection/ProcessSection";
+import { FaqSection } from "@/views/sections/FaqSection/FaqSection";
 import { AboutSection } from "@/views/sections/AboutSection/AboutSection";
 import { ProjectsSection } from "@/views/sections/ProjectsSection/ProjectsSection";
 import { WorkSection } from "@/views/sections/WorkSection/WorkSection";
@@ -33,12 +36,15 @@ export const Home: React.FC = () => {
   return (
     <>
       <HeroSection />
-      <AboutSection />
-      <ServicesSection />
+      <IntroSection />
       <ProjectsSection />
+      <ServicesSection />
+      <ProcessSection />
+      <AboutSection />
       <WorkSection />
       <CredentialsSection />
       <StackSection />
+      <FaqSection />
       <ContactSection />
     </>
   );

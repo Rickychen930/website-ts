@@ -3,7 +3,7 @@ import { motion } from "@/lib/motion";
 import { Section } from "@/components/layout/Section/Section";
 import { RevealMedia } from "@/components/motion/RevealMedia/RevealMedia";
 import { SkillSphere } from "@/components/ui/SkillSphere/SkillSphere";
-import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
+import { SectionHead } from "@/components/layout/SectionHead/SectionHead";
 import { Button } from "@/components/ui/Button/Button";
 import { FLOW_MEDIA } from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
@@ -66,7 +66,10 @@ export const StackSection: React.FC = () => {
 
   return (
     <Section id="stack">
-      <OutlineHeading>Skills</OutlineHeading>
+      <SectionHead
+        title="Skills"
+        sub="Drag the sphere — hover a tag to light up its group."
+      />
       <div className={styles.layout}>
         <div className={styles.mediaCol}>
           <div className={styles.stage}>
