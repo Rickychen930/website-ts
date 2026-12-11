@@ -2,6 +2,7 @@ import React from "react";
 import { FAQS } from "@/data/home";
 import { useProfile } from "@/contexts";
 import { scrollToSection } from "@/utils/scrollToSection";
+import { RevealWords } from "@/components/motion/RevealWords/RevealWords";
 import styles from "./FaqSection.module.css";
 
 export const FaqSection: React.FC = () => {
@@ -15,9 +16,17 @@ export const FaqSection: React.FC = () => {
     >
       <div className={styles.section}>
         <div className={styles.side}>
-          <h2 className={styles.title}>Questions, answered</h2>
+          <h2 className={styles.title}>
+            <RevealWords>Questions, answered</RevealWords>
+          </h2>
           <div className={styles.note}>
-            <img src={profile?.avatarUrl} alt="" width={56} height={56} />
+            <img
+              src={profile?.avatarUrl}
+              loading="lazy"
+              alt=""
+              width={56}
+              height={56}
+            />
             <p>
               Still deciding? Send a few lines about the role or project.{" "}
               <a

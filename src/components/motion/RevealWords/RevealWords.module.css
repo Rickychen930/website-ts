@@ -1,0 +1,45 @@
+.words {
+  display: block;
+}
+
+.mask {
+  display: inline-block;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    translate: 0 130%;
+    rotate: 4deg;
+    transition:
+      translate 0.9s var(--ease-out),
+      rotate 0.9s var(--ease-out);
+    transition-delay: calc(var(--i) * 55ms);
+  }
+
+  .words[data-seen] .word {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+/* Gradient ink is painted per word, so the moving boxes keep their colour */
+.words em .word {
+  background: var(--hl-gradient);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media print {
+  .word {
+    translate: none;
+    rotate: none;
+  }
+}

@@ -20,14 +20,14 @@ export const WORK_FEATURES: readonly WorkFeature[] = [
   {
     projectId: "project-kobi-assistant",
     name: "Kobi",
-    image: "/media/studio/project-kobi.webp",
-    alt: "A hand holding a phone with a chat open",
+    image: "/media/studio/project-kobi-ai.webp",
+    alt: "A laptop showing an AI integration screen",
   },
   {
     projectId: "project-jb-it",
     name: "JB IT Services",
-    image: "/media/studio/project-jbit.webp",
-    alt: "An IT technician working at a computer",
+    image: "/media/studio/project-jbit-support.webp",
+    alt: "A technician installing a part inside a computer",
   },
   {
     projectId: "project-architech",
