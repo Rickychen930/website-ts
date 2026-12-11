@@ -4,7 +4,9 @@ import { chatService, CHAT_MAX_LENGTH } from "@/services/ChatService";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ChatMessageText } from "./ChatMessageText";
 import { useChatViewport } from "./useChatViewport";
-import { MascotAvatar } from "./MascotAvatar";
+import { MascotAvatar, Spark } from "./MascotAvatar";
+import { ChatRail, ChatSide } from "./ChatChrome";
+import { CHAT_TOPICS, findTopic } from "./chatTopics";
 import {
   loadChat,
   loadSessionId,
@@ -31,7 +33,7 @@ const STARTER_CHIPS = [
 const WELCOME: StoredMessage = {
   id: "welcome",
   role: "bot",
-  text: "G'day! I'm Kobi, a quokka from Rottnest Island and Ricky's site guide. Ask me about his work, skills, experience or how to get in touch.",
+  text: "I'm Kobi, Ricky's site guide. Ask me about his work, skills, experience or how to get in touch.",
 };
 
 const createId = () =>
@@ -51,9 +53,9 @@ const CloseIcon = () => (
 );
 
 const SendIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
     <path
-      d="M4 12h14M13 6l6 6-6 6"
+      d="M12 19V5m-6 6 6-6 6 6"
       stroke="currentColor"
       strokeWidth="2"
       fill="none"
@@ -63,7 +65,7 @@ const SendIcon = () => (
   </svg>
 );
 
-/** Floating site assistant — Kobi the quokka (Web Architech "Archie" pattern) */
+/** Floating site assistant — Kobi, laid out like Web Architech's "Archie" */
 export const ChatWidget: React.FC = () => {
   const stored = useRef(loadChat());
   const [open, setOpen] = useState(false);
@@ -77,6 +79,7 @@ export const ChatWidget: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [teaser, setTeaser] = useState(false);
   const [announce, setAnnounce] = useState("");
+  const [copied, setCopied] = useState("");
   const sessionId = useRef<string | undefined>(loadSessionId());
 
   const phone = useMediaQuery("(max-width: 767px)");
@@ -196,6 +199,26 @@ export const ChatWidget: React.FC = () => {
   }, [input]);
 
   const remaining = CHAT_MAX_LENGTH - input.length;
+  // The latest thing the visitor mentioned decides the card and side panel
+  const topic = [...messages]
+    .reverse()
+    .filter((m) => m.role === "user")
+    .map((m) => findTopic(m.text))
+    .find(Boolean);
+
+  const copy = (id: string, text: string) => {
+    navigator.clipboard?.writeText(text).then(
+      () => setCopied(id),
+      () => setAnnounce("Copy failed"),
+    );
+  };
+
+  const newChat = () => {
+    setMessages([WELCOME]);
+    setChips(STARTER_CHIPS);
+    setInput("");
+    inputRef.current?.focus({ preventScroll: true });
+  };
   const onNavigate = () => {
     if (phone) close();
   };
@@ -231,6 +254,13 @@ export const ChatWidget: React.FC = () => {
       </AnimatePresence>
 
       <div
+        className={styles.backdrop}
+        data-open={open}
+        onClick={close}
+        aria-hidden="true"
+      />
+
+      <div
         ref={panelRef}
         id="kobi-panel"
         role="dialog"
@@ -242,144 +272,226 @@ export const ChatWidget: React.FC = () => {
           .join(" ")}
         inert={!open}
       >
-        <header className={styles.head}>
-          <span className={styles.headAvatar}>
-            <MascotAvatar />
-            <span className={styles.online} aria-hidden="true" />
-          </span>
-          <span className={styles.headText}>
-            <strong>Kobi</strong>
-            <span>Ricky's site guide · replies instantly</span>
-          </span>
-          <button
-            type="button"
-            className={styles.iconBtn}
-            onClick={close}
-            aria-label="Close chat"
-          >
-            <CloseIcon />
-          </button>
-        </header>
+        <ChatRail onNavigate={close} />
+        <div className={styles.main}>
+          <header className={styles.head}>
+            <span className={styles.headAvatar}>
+              <MascotAvatar />
+              <span className={styles.online} aria-hidden="true" />
+            </span>
+            <span className={styles.headText}>
+              <strong>Ask about Ricky</strong>
+              <span>Kobi · site guide</span>
+            </span>
+            <button
+              type="button"
+              className={styles.close}
+              onClick={close}
+              aria-label="Close chat"
+            >
+              <CloseIcon />
+            </button>
+          </header>
 
-        <div
-          ref={listRef}
-          className={styles.list}
-          data-lenis-prevent=""
-          aria-busy={busy}
-        >
-          {messages.map((m, i) => {
-            if (m.id === "welcome") {
+          <div className={styles.topics} role="group" aria-label="Topics">
+            {CHAT_TOPICS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={topic?.id === t.id}
+                disabled={busy}
+                onClick={() => void send(t.question)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            ref={listRef}
+            className={styles.list}
+            data-lenis-prevent=""
+            aria-busy={busy}
+          >
+            {messages.map((m, i) => {
+              if (m.id === "welcome") {
+                return (
+                  <div key={m.id} className={styles.pop}>
+                    <p className={styles.introTitle}>
+                      G&apos;day, what would you like to know?
+                    </p>
+                    <div className={styles.row}>
+                      <MascotAvatar className={styles.rowAvatar} />
+                      <p className={styles.text}>{m.text}</p>
+                    </div>
+                  </div>
+                );
+              }
+              if (m.role === "user") {
+                return (
+                  <div
+                    key={m.id}
+                    className={`${styles.row} ${styles.rowUser} ${styles.pop}`}
+                  >
+                    <span className={styles.you} aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="3.5" />
+                        <path d="M5 20c.8-3.8 3.6-5.5 7-5.5s6.2 1.7 7 5.5" />
+                      </svg>
+                    </span>
+                    <p className={`${styles.text} ${styles.textUser}`}>
+                      {m.text}
+                    </p>
+                  </div>
+                );
+              }
+              const lastOfGroup = messages[i + 1]?.role !== "bot";
               return (
-                <div key={m.id} className={`${styles.intro} ${styles.pop}`}>
-                  <MascotAvatar variant="full" />
-                  <p>
-                    <ChatMessageText text={m.text} onNavigate={onNavigate} />
-                  </p>
+                <div key={m.id} className={`${styles.row} ${styles.pop}`}>
+                  {lastOfGroup ? (
+                    <MascotAvatar className={styles.rowAvatar} />
+                  ) : (
+                    <span className={styles.rowAvatar} />
+                  )}
+                  <div className={styles.reply}>
+                    <p className={styles.text}>
+                      <ChatMessageText text={m.text} onNavigate={onNavigate} />
+                    </p>
+                    {lastOfGroup && (
+                      <button
+                        type="button"
+                        className={styles.copy}
+                        onClick={() => copy(m.id, m.text)}
+                        aria-label={
+                          copied === m.id ? "Reply copied" : "Copy reply"
+                        }
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            d={
+                              copied === m.id
+                                ? "M5 12l5 5 9-10"
+                                : "M9 9h11v11H9zM5 15H4V4h11v1"
+                            }
+                          />
+                        </svg>
+                      </button>
+                    )}
+                    {topic && i === messages.length - 1 && (
+                      <figure className={styles.card}>
+                        <img src={topic.image} alt="" loading="lazy" />
+                        <figcaption>
+                          <strong>{topic.label}</strong>
+                          <span>{topic.blurb}</span>
+                        </figcaption>
+                      </figure>
+                    )}
+                  </div>
                 </div>
               );
-            }
-            const lastOfGroup =
-              m.role === "bot" && messages[i + 1]?.role !== "bot";
-            return (
-              <div
-                key={m.id}
-                className={[styles.row, styles[`row_${m.role}`], styles.pop]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
-                {m.role === "bot" && (
-                  <span className={styles.rowAvatar} aria-hidden="true">
-                    {lastOfGroup && <MascotAvatar />}
-                  </span>
-                )}
-                <p className={`${styles.bubble} ${styles[`bubble_${m.role}`]}`}>
-                  <ChatMessageText text={m.text} onNavigate={onNavigate} />
-                </p>
+            })}
+
+            {busy && (
+              <div className={styles.row}>
+                <MascotAvatar className={styles.rowAvatar} />
+                <span className={styles.typing} role="status">
+                  <span className={styles.srOnly}>Kobi is typing</span>
+                  <i />
+                  <i />
+                  <i />
+                </span>
               </div>
-            );
-          })}
+            )}
 
-          {busy && (
-            <div className={`${styles.row} ${styles.row_bot}`}>
-              <span className={styles.rowAvatar} aria-hidden="true">
-                <MascotAvatar />
-              </span>
-              <span className={styles.typing} role="status">
-                <span className={styles.srOnly}>Kobi is typing</span>
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-          )}
+            {!busy && chips.length > 0 && (
+              <div
+                className={styles.chips}
+                role="group"
+                aria-label="Suggested questions"
+              >
+                {chips.map((c, i) => (
+                  <button
+                    key={c}
+                    type="button"
+                    className={styles.chip}
+                    style={{ animationDelay: `${i * 60}ms` }}
+                    onClick={() => void send(c)}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
-          {!busy && chips.length > 0 && (
-            <div
-              className={styles.chips}
-              role="group"
-              aria-label="Suggested questions"
-            >
-              {chips.map((c, i) => (
-                <button
-                  key={c}
-                  type="button"
-                  className={styles.chip}
-                  style={{ animationDelay: `${i * 60}ms` }}
-                  onClick={() => void send(c)}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <form
-          className={styles.composer}
-          onSubmit={(e) => {
-            e.preventDefault();
-            void send(input);
-          }}
-        >
-          <label htmlFor="kobi-input" className={styles.srOnly}>
-            Message Kobi
-          </label>
-          <textarea
-            id="kobi-input"
-            ref={inputRef}
-            className={styles.input}
-            rows={1}
-            value={input}
-            maxLength={CHAT_MAX_LENGTH}
-            placeholder="Ask about Ricky's work…"
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={onKeyDown}
-            // Keep writing-assistant extensions (e.g. Grammarly) from
-            // injecting their button over the send control
-            data-gramm="false"
-            data-gramm_editor="false"
-            data-enable-grammarly="false"
-          />
-          <button
-            type="submit"
-            // Keep the textarea focused so the phone keyboard doesn't drop
-            // and the sheet jump between messages
-            onPointerDown={(e) => {
-              if (document.activeElement === inputRef.current)
-                e.preventDefault();
+          <form
+            className={styles.composer}
+            onSubmit={(e) => {
+              e.preventDefault();
+              void send(input);
             }}
-            className={styles.send}
-            disabled={busy || !input.trim()}
-            aria-label="Send message"
           >
-            <SendIcon />
-          </button>
-        </form>
-        <p className={styles.foot}>
-          {remaining <= 200
-            ? `${remaining} characters left`
-            : "AI assistant · answers from Ricky's portfolio notes"}
-        </p>
+            <div className={styles.field}>
+              <label htmlFor="kobi-input" className={styles.srOnly}>
+                Message Kobi
+              </label>
+              <textarea
+                id="kobi-input"
+                ref={inputRef}
+                className={styles.input}
+                rows={1}
+                value={input}
+                maxLength={CHAT_MAX_LENGTH}
+                placeholder="Ask anything"
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={onKeyDown}
+                // Keep writing-assistant extensions (e.g. Grammarly) from
+                // injecting their button over the send control
+                data-gramm="false"
+                data-gramm_editor="false"
+                data-enable-grammarly="false"
+              />
+              <div className={styles.bar}>
+                <button
+                  type="button"
+                  onClick={newChat}
+                  disabled={busy}
+                  className={styles.new}
+                  aria-label="Start a new chat"
+                  title="New chat"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+                <button
+                  type="submit"
+                  // Keep the textarea focused so the phone keyboard doesn't
+                  // drop and the sheet jump between messages
+                  onPointerDown={(e) => {
+                    if (document.activeElement === inputRef.current)
+                      e.preventDefault();
+                  }}
+                  className={styles.send}
+                  disabled={busy || !input.trim()}
+                  aria-label="Send message"
+                >
+                  <SendIcon />
+                </button>
+              </div>
+            </div>
+          </form>
+          <p className={styles.foot}>
+            {remaining <= 200
+              ? `${remaining} characters left`
+              : "AI assistant. It can make mistakes."}
+          </p>
+        </div>
+        <ChatSide
+          topic={topic}
+          onAsk={(q) => void send(q)}
+          onNavigate={close}
+        />
         <div className={styles.srOnly} aria-live="polite">
           {announce}
         </div>
@@ -400,13 +512,8 @@ export const ChatWidget: React.FC = () => {
         aria-controls="kobi-panel"
         aria-label={open ? "Close chat" : "Chat with Kobi, the site assistant"}
       >
-        <span className={styles.face}>
-          <MascotAvatar className={styles.bob} />
-        </span>
-        <span className={styles.closeGlyph}>
-          <CloseIcon />
-        </span>
-        {!open && <span className={styles.status} aria-hidden="true" />}
+        <Spark className={styles.tabSpark} />
+        <span className={styles.tabLabel}>Ask Kobi</span>
       </button>
     </div>
   );

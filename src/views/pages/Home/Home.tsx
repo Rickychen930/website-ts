@@ -1,25 +1,33 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { HeroSection } from "@/views/sections/HeroSection/HeroSection";
-import { AboutSection } from "@/views/sections/AboutSection/AboutSection";
+import { IntroSection } from "@/views/sections/IntroSection/IntroSection";
 import { ProjectsSection } from "@/views/sections/ProjectsSection/ProjectsSection";
-import { WorkSection } from "@/views/sections/WorkSection/WorkSection";
-import { CredentialsSection } from "@/views/sections/CredentialsSection/CredentialsSection";
-import { AtlasSection } from "@/views/sections/AtlasSection/AtlasSection";
-import { StackSection } from "@/views/sections/StackSection/StackSection";
+import { ServicesSection } from "@/views/sections/ServicesSection/ServicesSection";
+import { ProcessSection } from "@/views/sections/ProcessSection/ProcessSection";
+import { AboutSection } from "@/views/sections/AboutSection/AboutSection";
+import { ResumeSection } from "@/views/sections/ResumeSection/ResumeSection";
+import { FaqSection } from "@/views/sections/FaqSection/FaqSection";
 import { ContactSection } from "@/views/sections/ContactSection/ContactSection";
+import { Ribbon } from "@/components/motion/Ribbon/Ribbon";
+import { STACK_NAMES } from "@/config/flowMedia";
 import { useSEO } from "@/hooks/useSEO";
-import { scrollToSection } from "@/utils/scrollToSection";
+import { jumpToSection } from "@/utils/scrollToSection";
 
 export const Home: React.FC = () => {
   const location = useLocation();
 
-  // Arriving via /#section (from another page): scroll once the curtain lifts
+  // Arriving via /#section (from another page): jump under the curtain, then
+  // once more after late layout, so nothing scrolls past in view
   useEffect(() => {
     const id = location.hash.slice(1);
     if (!id) return;
-    const t = setTimeout(() => scrollToSection(id), 700);
-    return () => clearTimeout(t);
+    const jump = () => {
+      const el = document.getElementById(id);
+      if (el) jumpToSection(el);
+    };
+    const timers = [60, 450].map((ms) => window.setTimeout(jump, ms));
+    return () => timers.forEach(window.clearTimeout);
   }, [location.key, location.hash]);
 
   useSEO({
@@ -33,12 +41,14 @@ export const Home: React.FC = () => {
   return (
     <>
       <HeroSection />
-      <AboutSection />
+      <IntroSection />
       <ProjectsSection />
-      <WorkSection />
-      <CredentialsSection />
-      <AtlasSection />
-      <StackSection />
+      <Ribbon items={STACK_NAMES} speed={38} />
+      <ServicesSection />
+      <ProcessSection />
+      <AboutSection />
+      <ResumeSection />
+      <FaqSection />
       <ContactSection />
     </>
   );

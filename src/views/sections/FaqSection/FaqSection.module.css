@@ -1,0 +1,133 @@
+.band {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-9);
+  align-items: start;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-y) var(--space-4);
+}
+
+/* The heading column follows while the answers scroll past */
+.side {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+}
+
+.title {
+  max-width: 10ch;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+
+.note {
+  display: flex;
+  gap: var(--space-4);
+  max-width: 420px;
+  margin-top: var(--space-7);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.note img {
+  flex: none;
+  width: 56px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.note p {
+  font-size: var(--text-sm);
+}
+
+.note a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.list details {
+  border-bottom: 1px solid var(--border);
+}
+
+.list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 72px;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.list summary::-webkit-details-marker {
+  display: none;
+}
+
+.list summary::after {
+  content: "+";
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.list details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.list p {
+  max-width: 60ch;
+  padding-bottom: var(--space-5);
+  font-size: 0.95rem;
+}
+
+@media (width <= 768px) {
+  /* One column; only the title sticks, under the header */
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .title {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 1;
+    padding: var(--space-3) var(--container-pad);
+    background: var(--bg-base);
+    font-size: 1.75rem;
+    transition: top 0.5s var(--ease-out);
+    align-self: stretch;
+    max-width: none;
+    margin-inline: calc(var(--container-pad) * -1);
+  }
+
+  .note {
+    order: 1;
+    margin-top: 0;
+  }
+}

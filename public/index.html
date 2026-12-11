@@ -6,13 +6,9 @@
       (function () {
         try {
           var t = localStorage.getItem("theme");
-          if (t === "light") {
-            document.documentElement.classList.add("light");
-          } else {
-            document.documentElement.classList.add("dark");
-          }
+          document.documentElement.classList.add(t === "dark" ? "dark" : "light");
         } catch (e) {
-          document.documentElement.classList.add("dark");
+          document.documentElement.classList.add("light");
         }
       })();
     </script>
@@ -20,9 +16,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="%PUBLIC_URL%/favicon-96.png" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#07152c" />
-    <meta name="theme-color" content="#eef5ff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#07152c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f2f0" />
     
     <!-- Primary Meta Tags (overridden at runtime by useSEO on each route) -->
     <title>Ricky Chen — Software Engineer · AI &amp; Full-Stack Developer, Sydney</title>
@@ -55,12 +49,8 @@
     <meta name="apple-mobile-web-app-title" content="Ricky Chen" />
     <meta name="format-detection" content="telephone=no" />
     
-    <!-- Fonts: Space Grotesk (display), Manrope (body), Space Mono (labels) -->
-    <link rel="preload" as="image" href="%PUBLIC_URL%/media/flow/hero-silicon-dawn.jpg" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <!-- Fonts are self-hosted: see src/styles/design-tokens.css -->
+    <link rel="preload" as="image" href="%PUBLIC_URL%/media/studio/ricky-cutout.webp" fetchpriority="high" />
     
     <!-- App Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />

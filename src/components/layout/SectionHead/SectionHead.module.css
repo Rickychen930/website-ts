@@ -1,0 +1,24 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.title {
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+
+.aside {
+  font-size: var(--text-sm);
+  text-align: right;
+  max-width: 34ch;
+}
+
+@media (width <= 640px) {
+  .aside {
+    text-align: left;
+  }
+}

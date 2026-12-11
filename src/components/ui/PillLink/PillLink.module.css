@@ -1,0 +1,51 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 52px;
+  padding: 6px 6px 6px var(--space-6);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+}
+
+.solid {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+}
+
+.light {
+  background: var(--hero-card);
+  color: var(--hero-card-ink);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-lg);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+.solid .badge {
+  background: var(--cta-ink);
+  color: var(--cta-bg);
+}
+
+.light .badge {
+  background: var(--hero-card-ink);
+  color: var(--hero-card);
+}
+
+.pill:hover .badge {
+  transform: rotate(-35deg);
+}

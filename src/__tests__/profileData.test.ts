@@ -3,11 +3,7 @@ import fs from "fs";
 import path from "path";
 import { PROFILE } from "@/data/profile";
 import { PROJECT_CATEGORY_LABEL } from "@/config/site-defaults";
-import {
-  FLOW_MEDIA,
-  HARDWARE_ATLAS,
-  PROJECT_SITE_PLATES,
-} from "@/config/flowMedia";
+import { FLOW_MEDIA, PROJECT_SITE_PLATES } from "@/config/flowMedia";
 import { siteProfile } from "../../backend/src/data/siteProfile";
 
 const MEDIA_DIR = path.resolve(__dirname, "../../public/media/flow");
@@ -43,11 +39,9 @@ describe("portfolio content (src/data/profile.ts)", () => {
 });
 
 describe("media manifest", () => {
-  const plates = [
-    ...Object.values(FLOW_MEDIA),
-    ...HARDWARE_ATLAS,
-    ...PROJECT_SITE_PLATES,
-  ].filter((item) => item.kind === "video");
+  const plates = [...Object.values(FLOW_MEDIA), ...PROJECT_SITE_PLATES].filter(
+    (item) => item.kind === "video",
+  );
 
   test.each(Array.from(new Set(plates.map((p) => p.id))))(
     "%s has its video and poster in public/media/flow",

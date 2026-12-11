@@ -3,9 +3,9 @@
  * Set OPENAI_API_KEY in .env. Works with OpenAI or compatible endpoints (e.g. Azure OpenAI).
  */
 
-const OPENAI_API_URL =
-  process.env.OPENAI_API_URL || "https://api.openai.com/v1";
-const DEFAULT_MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
+// Read at call time: .env is loaded after this module is imported
+const apiUrl = () => process.env.OPENAI_API_URL || "https://api.openai.com/v1";
+const defaultModel = () => process.env.OPENAI_MODEL || "gpt-4o-mini";
 
 export function isAiConfigured(): boolean {
   return !!process.env.OPENAI_API_KEY?.trim();
@@ -13,7 +13,7 @@ export function isAiConfigured(): boolean {
 
 export async function chatCompletion(
   messages: Array<{ role: "system" | "user" | "assistant"; content: string }>,
-  options?: { model?: string; maxTokens?: number },
+  options?: { model?: string; maxTokens?: number; timeoutMs?: number },
 ): Promise<string> {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) {
@@ -22,14 +22,15 @@ export async function chatCompletion(
     );
   }
 
-  const res = await fetch(`${OPENAI_API_URL}/chat/completions`, {
+  const res = await fetch(`${apiUrl()}/chat/completions`, {
     method: "POST",
+    signal: AbortSignal.timeout(options?.timeoutMs ?? 60_000),
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: options?.model ?? DEFAULT_MODEL,
+      model: options?.model ?? defaultModel(),
       messages,
       max_tokens: options?.maxTokens ?? 1500,
     }),

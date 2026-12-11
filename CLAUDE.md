@@ -6,7 +6,7 @@ Konteks proyek untuk Claude / Cursor saat mengedit **website-ts**. Baca ini sebe
 
 ## Apa proyek ini?
 
-Portfolio fullstack **TypeScript**: React 19 (port 3000) + Express 5 + MongoDB (port 4000). Arsitektur **MVC + Clean Architecture**, UI **component-based**, styling **token-driven** (tema **Circuit Night** — bahasa visual Web Architech bertema IT: navy server-room + aksen cyan/blue/violet, band Blueprint terang).
+Portfolio fullstack **TypeScript**: React 19 (port 3000) + Express 5 + MongoDB (port 4000). Arsitektur **MVC + Clean Architecture**, UI **component-based**, styling **token-driven** (tema **Paper & Ink** — UI hitam-putih-abu; foto, video, dan screenshot tetap berwarna).
 
 **Owner content:** Ricky Chen — fullstack / AI engineer, Sydney.
 
@@ -54,7 +54,9 @@ backend/src/         → Express MVC mirror
 - **Single source:** `src/styles/design-tokens.css`
 - Di `*.module.css`: **hanya** `var(--…)` untuk warna, spacing, radius, shadow, font
 - **Jangan** menambah hex/rgb untuk tema di komponen
-- Default = navy server-room (dark); `.light` / `.band-sand` (Blueprint) me-remap token (jangan duplikasi palet di komponen)
+- Default = kertas terang; `.dark` (toggle) dan `.band-ink` (blok hitam di halaman) me-remap token (jangan duplikasi palet di komponen)
+- UI hanya hitam, putih, abu. **Jangan** beri filter grayscale pada gambar
+- Font self-host di `src/assets/fonts` (CSP produksi menolak Google Fonts)
 - Warna di atas foto/video: pakai token `--media-*` / `--on-media*` (tidak ikut band)
 
 ### 1b. Media (Google Flow)
@@ -121,6 +123,7 @@ backend/src/         → Express MVC mirror
 | --------------------------------- | ------------------------------------ |
 | `src/styles/design-tokens.css`    | Semua CSS variables                  |
 | `src/config/flowMedia.ts`         | Manifest aset Google Flow            |
+| `src/data/home.ts`                | Layanan, proses, FAQ, kartu proyek   |
 | `backend/src/services/chatbot/`   | Chatbot Kobi (FAQ → AI fallback)     |
 | `src/data/profile.ts`             | **Konten portfolio (edit di sini)**  |
 | `src/services/ProfileService.ts`  | Menyajikan konten bundel (tanpa API) |
