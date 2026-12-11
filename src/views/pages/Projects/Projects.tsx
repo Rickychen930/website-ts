@@ -4,13 +4,7 @@ import { motion } from "@/lib/motion";
 import { WorkCard } from "@/components/domain/WorkCard/WorkCard";
 import { RevealMedia } from "@/components/motion/RevealMedia/RevealMedia";
 import { RevealText } from "@/components/motion/RevealText/RevealText";
-import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
-import {
-  FLOW_MEDIA,
-  PAGE_PHOTOS,
-  sitePlateForProject,
-  withPhoto,
-} from "@/config/flowMedia";
+import { PAGE_PHOTOS, photoForProject } from "@/config/projectMedia";
 import { useProfile } from "@/contexts";
 import { useSEO } from "@/hooks/useSEO";
 import type { Project } from "@/types/domain";
@@ -59,7 +53,6 @@ export const Projects: React.FC = () => {
   if (isLoading) return <Skeleton />;
 
   const all = profile?.projects ?? [];
-  const ids = all.map((p) => p.id);
   const filtered =
     filter === "all" ? all : all.filter((p) => p.category === filter);
   const available = FILTERS.filter(
@@ -90,11 +83,7 @@ export const Projects: React.FC = () => {
         </header>
 
         <RevealMedia
-          item={withPhoto(
-            FLOW_MEDIA.dataCampus,
-            PAGE_PHOTOS.projects,
-            "A small team working together on laptops",
-          )}
+          photo={PAGE_PHOTOS.projects}
           frameClassName={styles.heroFrame}
           parallax={20}
           priority
@@ -147,7 +136,7 @@ export const Projects: React.FC = () => {
               <WorkCard
                 key={project.id}
                 project={project}
-                plate={sitePlateForProject(ids, project.id, project.title)}
+                photo={photoForProject(project.id, project.title)}
                 shape={SHAPES[i % SHAPES.length]}
                 className={styles[`col${i % 3}`]}
               />
@@ -156,7 +145,7 @@ export const Projects: React.FC = () => {
         ) : (
           <ol className={styles.index} key={`i-${filter}`}>
             {filtered.map((project, i) => {
-              const plate = sitePlateForProject(ids, project.id, project.title);
+              const photo = photoForProject(project.id, project.title);
               return (
                 <motion.li
                   key={project.id}
@@ -173,7 +162,7 @@ export const Projects: React.FC = () => {
                       {new Date(project.startDate).getFullYear()}
                     </span>
                     <span className={styles.thumb} aria-hidden="true">
-                      <FlowMedia item={plate} showPendingLabel={false} />
+                      <img src={photo.src} alt="" loading="lazy" />
                     </span>
                     <span className={styles.rowTitle}>{project.title}</span>
                     <span className={styles.rowMeta}>

@@ -23,6 +23,7 @@ src/
 ## Running Tests
 
 ### Development Mode (Watch)
+
 ```bash
 npm test
 # atau
@@ -30,11 +31,13 @@ npm run test:watch
 ```
 
 ### Coverage Report
+
 ```bash
 npm run test:coverage
 ```
 
 ### CI Mode (No Watch)
+
 ```bash
 npm run test:ci
 ```
@@ -42,6 +45,7 @@ npm run test:ci
 ## Test Coverage Goals
 
 Target coverage minimum:
+
 - **Branches:** 70%
 - **Functions:** 70%
 - **Lines:** 70%
@@ -52,18 +56,22 @@ Target coverage minimum:
 ### 1. Unit Tests
 
 #### Utilities (`src/utils/__tests__/`)
+
 - ✅ `seo.test.ts` - SEO utilities (updateTitle, updateMetaTag, generateStructuredData, dll)
 - ✅ `theme.test.ts` - Theme management (getTheme, setTheme, toggleTheme, dll)
 
 #### Services (`src/services/__tests__/`)
+
 - ✅ `user-service.test.ts` - UserService class (getUserProfile, validation)
 
 #### Controllers (`src/controllers/__tests__/`)
+
 - ✅ `main-page-controller.test.ts` - MainPageController
 
 ### 2. Component Tests (TODO)
 
 Components yang perlu ditest:
+
 - [ ] UI Components (ErrorBoundary, LoadingComponent, ErrorComponent)
 - [ ] Section Components (AboutMeSection, AcademicSection, dll)
 - [ ] Page Components (MainPage)
@@ -79,16 +87,16 @@ Components yang perlu ditest:
 ### Example: Utility Test
 
 ```typescript
-import { updateTitle } from '../seo';
+import { updateTitle } from "../seo";
 
-describe('updateTitle', () => {
+describe("updateTitle", () => {
   beforeEach(() => {
-    document.title = '';
+    document.title = "";
   });
 
-  it('should update document title', () => {
-    updateTitle('Test Title');
-    expect(document.title).toBe('Test Title');
+  it("should update document title", () => {
+    updateTitle("Test Title");
+    expect(document.title).toBe("Test Title");
   });
 });
 ```
@@ -96,16 +104,16 @@ describe('updateTitle', () => {
 ### Example: Service Test
 
 ```typescript
-import { UserService } from '../user-service';
-import { apiClient } from '../api';
+import { UserService } from "../user-service";
+import { apiClient } from "../api";
 
-jest.mock('../api', () => ({
+jest.mock("../api", () => ({
   apiClient: {
     get: jest.fn(),
   },
 }));
 
-describe('UserService', () => {
+describe("UserService", () => {
   let userService: UserService;
 
   beforeEach(() => {
@@ -113,7 +121,7 @@ describe('UserService', () => {
     jest.clearAllMocks();
   });
 
-  it('should fetch user profile', async () => {
+  it("should fetch user profile", async () => {
     // Test implementation
   });
 });
@@ -136,8 +144,9 @@ describe('LoadingComponent', () => {
 ## Mocking
 
 ### API Calls
+
 ```typescript
-jest.mock('../services/api', () => ({
+jest.mock("../services/api", () => ({
   apiClient: {
     get: jest.fn(),
     post: jest.fn(),
@@ -146,6 +155,7 @@ jest.mock('../services/api', () => ({
 ```
 
 ### Browser APIs
+
 - `window.matchMedia` - Mocked in `setupTests.ts`
 - `IntersectionObserver` - Mocked in `setupTests.ts`
 - `localStorage` - Mocked in `setupTests.ts`
@@ -153,20 +163,22 @@ jest.mock('../services/api', () => ({
 ## Best Practices
 
 1. **Arrange-Act-Assert Pattern**
+
    ```typescript
-   it('should do something', () => {
+   it("should do something", () => {
      // Arrange
-     const input = 'test';
-     
+     const input = "test";
+
      // Act
      const result = functionToTest(input);
-     
+
      // Assert
-     expect(result).toBe('expected');
+     expect(result).toBe("expected");
    });
    ```
 
 2. **Clear Mocks Between Tests**
+
    ```typescript
    beforeEach(() => {
      jest.clearAllMocks();
@@ -178,12 +190,13 @@ jest.mock('../services/api', () => ({
    - Use descriptive test names
 
 4. **Use Descriptive Test Names**
+
    ```typescript
    // ❌ Bad
-   it('works', () => {});
-   
+   it("works", () => {});
+
    // ✅ Good
-   it('should return null when user profile is invalid', () => {});
+   it("should return null when user profile is invalid", () => {});
    ```
 
 5. **Test Edge Cases**
@@ -195,16 +208,19 @@ jest.mock('../services/api', () => ({
 ## Current Test Status
 
 ### ✅ Completed
+
 - SEO utilities tests
 - Theme utilities tests
 - UserService tests
 - MainPageController tests
 
 ### 🚧 In Progress
+
 - Component tests
 - Integration tests
 
 ### 📋 TODO
+
 - Add more controller tests
 - Add component tests
 - Add integration tests
@@ -213,16 +229,19 @@ jest.mock('../services/api', () => ({
 ## Troubleshooting
 
 ### Tests Not Running
+
 1. Check that `setupTests.ts` exists
 2. Verify Jest configuration in `package.json`
 3. Check for syntax errors in test files
 
 ### Mock Not Working
+
 1. Ensure mock is defined before import
 2. Check mock implementation matches actual API
 3. Verify `jest.clearAllMocks()` in `beforeEach`
 
 ### Coverage Not Generating
+
 1. Run `npm run test:coverage`
 2. Check `coverage/` directory
 3. Verify `collectCoverageFrom` in Jest config
@@ -232,4 +251,3 @@ jest.mock('../services/api', () => ({
 - [Jest Documentation](https://jestjs.io/)
 - [React Testing Library](https://testing-library.com/react)
 - [Testing Best Practices](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)
-

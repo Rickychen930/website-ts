@@ -3,8 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { motion } from "@/lib/motion";
 import { RevealMedia } from "@/components/motion/RevealMedia/RevealMedia";
 import { RevealText } from "@/components/motion/RevealText/RevealText";
-import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
-import { sitePlateForProject } from "@/config/flowMedia";
+import { photoForProject } from "@/config/projectMedia";
 import { useProfile } from "@/contexts";
 import { useSEO } from "@/hooks/useSEO";
 import { resolveProjectImageSrc } from "@/utils/resolveProjectImageSrc";
@@ -72,10 +71,10 @@ export const ProjectDetail: React.FC = () => {
 
   const ids = projects.map((p) => p.id);
   const idx = ids.indexOf(project.id);
-  const plate = sitePlateForProject(ids, project.id, project.title);
+  const photo = photoForProject(project.id, project.title);
   const next =
     projects.length > 1 ? projects[(idx + 1) % projects.length] : null;
-  const nextPlate = next ? sitePlateForProject(ids, next.id, next.title) : null;
+  const nextPhoto = next ? photoForProject(next.id, next.title) : null;
   // Stock photos aren't real interfaces — only show genuine screenshots
   const screenshot = STOCK_PHOTO.test(project.imageUrl ?? "")
     ? undefined
@@ -144,18 +143,12 @@ export const ProjectDetail: React.FC = () => {
 
       <div className={styles.plateWrap}>
         <RevealMedia
-          item={plate}
+          photo={photo}
           frameClassName={styles.plate}
           parallax={22}
           priority
           delay={0.8}
         />
-        {/* plate text describes the artwork, so skip it for project photos */}
-        {!plate.src && (
-          <p className={styles.plateCaption}>
-            {plate.title} — {plate.subtitle}
-          </p>
-        )}
       </div>
 
       <div className={`${styles.inner} ${styles.body}`}>
@@ -240,10 +233,10 @@ export const ProjectDetail: React.FC = () => {
         </aside>
       </div>
 
-      {next && nextPlate && next.id !== project.id && (
+      {next && nextPhoto && next.id !== project.id && (
         <Link to={`/projects/${next.id}`} className={styles.next}>
           <div className={styles.nextMedia} aria-hidden="true">
-            <FlowMedia item={nextPlate} showPendingLabel={false} />
+            <img src={nextPhoto.src} alt="" loading="lazy" />
           </div>
           <div className={styles.nextScrim} aria-hidden="true" />
           <div className={styles.nextInner}>

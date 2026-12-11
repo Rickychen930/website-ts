@@ -10,7 +10,7 @@ import { ResumeSection } from "@/views/sections/ResumeSection/ResumeSection";
 import { FaqSection } from "@/views/sections/FaqSection/FaqSection";
 import { ContactSection } from "@/views/sections/ContactSection/ContactSection";
 import { Ribbon } from "@/components/motion/Ribbon/Ribbon";
-import { STACK_NAMES } from "@/config/flowMedia";
+import { STACK_NAMES } from "@/data/home";
 import { useSEO } from "@/hooks/useSEO";
 import { jumpToSection } from "@/utils/scrollToSection";
 
@@ -34,7 +34,7 @@ export const Home: React.FC = () => {
     title: "Ricky Chen — Software Engineer · AI & Full-Stack Developer, Sydney",
     description:
       "Sydney-based software engineer and Master of AI candidate (UTS). Ex-Samsung R&D. Builds LLM chatbots, AI workflows and full-stack platforms.",
-    image: "/media/flow/hero-silicon-dawn.jpg",
+    image: "/media/studio/ricky-portrait.webp",
     type: "profile",
   });
 

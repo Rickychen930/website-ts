@@ -59,12 +59,11 @@ backend/src/         → Express MVC mirror
 - Font self-host di `src/assets/fonts` (CSP produksi menolak Google Fonts)
 - Warna di atas foto/video: pakai token `--media-*` / `--on-media*` (tidak ikut band)
 
-### 1b. Media (Google Flow)
+### 1b. Foto
 
-- Semua visual publik (tema IT: silicon, server, signal) dari `src/config/flowMedia.ts` → file di `public/media/flow/` (lihat README di sana)
-- Render lewat `FlowMedia` / `RevealMedia` (fallback placeholder otomatis)
-- **Video wajib Full HD:** 16:9 = 1920×1080, 9:16 = 1080×1920, **30 fps** (24 fps judder di layar 60 Hz). Jangan diturunkan; re-render lewat `scripts/motion/render-videos.js` (`jobs.txt`)
-- Jangan ubah `playbackRate` video saat scroll — bikin patah-patah
+- Foto proyek dan halaman: `src/config/projectMedia.ts` dan `src/data/home.ts` → file WebP di `public/media/studio/`
+- Foto bergerak lewat `RevealMedia`; di bawah layar pakai `loading="lazy"`
+- Proyek baru: tambahkan satu foto di `PROJECT_COVERS`
 
 ### 2. Arsitektur
 
@@ -122,7 +121,7 @@ backend/src/         → Express MVC mirror
 | File                              | Fungsi                               |
 | --------------------------------- | ------------------------------------ |
 | `src/styles/design-tokens.css`    | Semua CSS variables                  |
-| `src/config/flowMedia.ts`         | Manifest aset Google Flow            |
+| `src/config/projectMedia.ts`      | Foto per proyek dan halaman          |
 | `src/data/home.ts`                | Layanan, proses, FAQ, kartu proyek   |
 | `backend/src/services/chatbot/`   | Chatbot Kobi (FAQ → AI fallback)     |
 | `src/data/profile.ts`             | **Konten portfolio (edit di sini)**  |
@@ -138,7 +137,7 @@ backend/src/         → Express MVC mirror
 ## Responsive
 
 - Mobile-first; breakpoint umum **768px** dan **640px**
-- Lihat `src/styles/layout-system.css`, `mobile-enhancements.css`
+- Global: `src/styles/base.css`, `interactions.css`
 - Hormati `prefers-reduced-motion` untuk animasi baru
 
 ---
@@ -154,7 +153,7 @@ backend/src/         → Express MVC mirror
 
 ## Hal yang sering salah (hindari)
 
-1. Mengacu `src/config/design-tokens.ts` — **tidak ada**; pakai `design-tokens.css`
+1. Token warna di TypeScript — **tidak ada**; pakai `design-tokens.css`
 2. Hardcode warna di CSS module baru
 3. God component dengan fetch + transform + render
 4. Membuat helper abstraction untuk satu pemakaian
