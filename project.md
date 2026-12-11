@@ -40,6 +40,6 @@ npm run build:all
 
 ## Pesan dari form kontak
 
-Pesan disimpan di MongoDB, koleksi `contactmessages`. Tidak ada dashboard; baca lewat MongoDB Atlas atau `mongosh`.
+Pesan disimpan di MongoDB (koleksi `contactmessages`) dan dikirim ke email bila `SMTP_USER` dan `SMTP_PASS` terisi (lihat `config/env.example`).
 
 Panduan deploy ada di [docs/](./docs/).
