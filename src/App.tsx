@@ -20,6 +20,11 @@ const ProjectDetail = React.lazy(() =>
 const Resume = React.lazy(() =>
   import("@/views/pages/Resume").then((m) => ({ default: m.Resume })),
 );
+const EmailSignature = React.lazy(() =>
+  import("@/views/pages/EmailSignature").then((m) => ({
+    default: m.EmailSignature,
+  })),
+);
 const NotFound = React.lazy(() =>
   import("@/views/pages/NotFound").then((m) => ({ default: m.NotFound })),
 );
@@ -62,6 +67,7 @@ const AppContent: React.FC = () => {
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/:projectId" element={<ProjectDetail />} />
               <Route path="/resume" element={<Resume />} />
+              <Route path="/email-signature" element={<EmailSignature />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </CurtainTransition>
