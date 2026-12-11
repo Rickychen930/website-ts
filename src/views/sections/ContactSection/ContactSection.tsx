@@ -5,6 +5,7 @@ import { CUTOUT_SRC } from "@/data/home";
 import { contactService } from "@/services/ContactService";
 import { useProfile } from "@/contexts";
 import { WORK_RIGHTS } from "@/config/site-defaults";
+import { RevealWords } from "@/components/motion/RevealWords/RevealWords";
 import styles from "./ContactSection.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -53,7 +54,9 @@ export const ContactSection: React.FC = () => {
     >
       <div className={`${styles.panel} band-ink`}>
         <h2 className={styles.heading}>
-          Your next hire starts with <em>one short email.</em>
+          <RevealWords>
+            Your next hire starts with <em>one short email.</em>
+          </RevealWords>
         </h2>
         <p className={styles.sub}>{WORK_RIGHTS.detail}</p>
 

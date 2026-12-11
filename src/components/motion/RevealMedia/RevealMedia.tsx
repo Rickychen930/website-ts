@@ -16,8 +16,6 @@ interface RevealMediaProps {
   frameClassName?: string;
   /** Parallax travel in % of the frame (0 disables) */
   parallax?: number;
-  /** Direction of the wipe-in reveal */
-  from?: "bottom" | "left" | "right";
   priority?: boolean;
   /** "hover" = poster until the card is hovered (see FlowMedia) */
   play?: "visible" | "hover";
@@ -27,22 +25,15 @@ interface RevealMediaProps {
   delay?: number;
 }
 
-const CLIP_FROM: Record<NonNullable<RevealMediaProps["from"]>, string> = {
-  bottom: "inset(100% 0% 0% 0%)",
-  left: "inset(0% 100% 0% 0%)",
-  right: "inset(0% 0% 0% 100%)",
-};
-
 /**
- * Plate that wipes in when entering the viewport, then drifts with a
- * scroll-linked parallax — the core "architectural monograph" gesture.
+ * Plate that rises in just before it is on screen, then drifts with a
+ * scroll-linked parallax.
  */
 export const RevealMedia: React.FC<RevealMediaProps> = ({
   item,
   className,
   frameClassName,
   parallax = 12,
-  from = "bottom",
   priority,
   play,
   srcOverride,
@@ -66,10 +57,10 @@ export const RevealMedia: React.FC<RevealMediaProps> = ({
       <motion.div
         ref={ref}
         className={[styles.frame, frameClassName].filter(Boolean).join(" ")}
-        initial={reduce ? false : { clipPath: CLIP_FROM[from] }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-        viewport={{ once: true, margin: "-10% 0px" }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay }}
+        initial={reduce ? false : { opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "0px 0px 120px 0px" }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
       >
         <motion.div
           className={styles.parallax}
@@ -78,10 +69,6 @@ export const RevealMedia: React.FC<RevealMediaProps> = ({
               ? undefined
               : { y, top: `-${parallax / 2}%`, bottom: `-${parallax / 2}%` }
           }
-          initial={reduce ? false : { scale: 1.18 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay }}
         >
           <FlowMedia
             item={item}

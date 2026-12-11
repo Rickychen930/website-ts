@@ -7,6 +7,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { ProfileProvider, ThemeProvider, AdminAuthProvider } from "@/contexts";
+import { Home } from "@/views/pages/Home";
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { CurtainTransition } from "@/components/motion/CurtainTransition/CurtainTransition";
@@ -14,9 +15,6 @@ import { ScrollProgress } from "@/components/motion/ScrollProgress/ScrollProgres
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { usePointerFx } from "@/hooks/usePointerFx";
 
-const Home = React.lazy(() =>
-  import("@/views/pages/Home").then((m) => ({ default: m.Home })),
-);
 const Projects = React.lazy(() =>
   import("@/views/pages/Projects").then((m) => ({ default: m.Projects })),
 );
@@ -88,7 +86,7 @@ const ChatWidget = React.lazy(() =>
   import("@/components/chat").then((m) => ({ default: m.ChatWidget })),
 );
 
-/* Same deep navy as the intro curtain, so loading hands off without a flash */
+/* Page-coloured, so a chunk still loading never flashes */
 const Spinner: React.FC = () => (
   <div
     role="status"
@@ -97,7 +95,7 @@ const Spinner: React.FC = () => (
       position: "fixed",
       inset: 0,
       zIndex: "var(--z-curtain)" as unknown as number,
-      background: "var(--bg-deep)",
+      background: "var(--bg-base)",
     }}
   />
 );

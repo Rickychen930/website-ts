@@ -384,3 +384,26 @@ html .band-ink {
 main {
   overflow-x: clip;
 }
+
+/* Word-by-word headings animate themselves */
+main :is(h2, h3):has(> span[data-seen]),
+main h2:has(> span > span) {
+  animation: none;
+}
+
+/* Photos: a quiet placeholder, then a soft fade once the file has arrived */
+main img:not([data-loaded], [fetchpriority]) {
+  background-color: var(--bg-elevated);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main img[data-loaded] {
+    animation: img-in 0.7s var(--ease-out) backwards;
+  }
+}
+
+@keyframes img-in {
+  from {
+    opacity: 0;
+  }
+}

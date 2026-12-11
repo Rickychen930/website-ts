@@ -2,6 +2,7 @@ import React from "react";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { useProfile } from "@/contexts";
 import { PORTRAIT_SRC } from "@/data/home";
+import { RevealWords } from "@/components/motion/RevealWords/RevealWords";
 import styles from "./AboutSection.module.css";
 
 export const AboutSection: React.FC = () => {
@@ -22,8 +23,10 @@ export const AboutSection: React.FC = () => {
       </FadeUp>
       <div>
         <h2 className={styles.statement}>
-          I&apos;m {first}.{" "}
-          <span>I care about the parts nobody sees until they break.</span>
+          <RevealWords>
+            I&apos;m {first}.{" "}
+            <span>I care about the parts nobody sees until they break.</span>
+          </RevealWords>
         </h2>
         {paragraphs.map((p) => (
           <p key={p} className={styles.text}>

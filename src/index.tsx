@@ -89,6 +89,15 @@ if (typeof window !== "undefined") {
   window.addEventListener("unhandledrejection", handleUnhandledRejection);
 }
 
+// Marks finished images so CSS can fade them in (load does not bubble)
+document.addEventListener(
+  "load",
+  (e) => {
+    if (e.target instanceof HTMLImageElement) e.target.dataset.loaded = "";
+  },
+  true,
+);
+
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement,
 );
