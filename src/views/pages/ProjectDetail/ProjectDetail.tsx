@@ -150,9 +150,12 @@ export const ProjectDetail: React.FC = () => {
           priority
           delay={0.8}
         />
-        <p className={styles.plateCaption}>
-          {plate.title} — {plate.subtitle}
-        </p>
+        {/* plate text describes the artwork, so skip it for project photos */}
+        {!plate.src && (
+          <p className={styles.plateCaption}>
+            {plate.title} — {plate.subtitle}
+          </p>
+        )}
       </div>
 
       <div className={`${styles.inner} ${styles.body}`}>

@@ -2,9 +2,9 @@
   display: block;
   overflow: hidden;
 
-  /* room for serif descenders */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* room for descenders (j, y, g) under tight line heights */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 
 .line {

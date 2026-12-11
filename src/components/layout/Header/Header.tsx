@@ -1,18 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence, LayoutGroup } from "@/lib/motion";
 import { useTheme } from "@/contexts/ThemeContext";
 import { NAV_OFFSET, scrollToSection } from "@/utils/scrollToSection";
+import { NAV_LINKS } from "./navLinks";
 import styles from "./Header.module.css";
 
-/** Same names, same order as the section eyebrows on the home page */
-export const NAV_LINKS = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "work", label: "Experience" },
-  { id: "stack", label: "Skills" },
-  { id: "contact", label: "Contact" },
-];
+/** The bar hides after this long without scrolling */
+const IDLE_MS = 5000;
 
 const SunIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -29,6 +24,19 @@ const SunIcon = () => (
       stroke="currentColor"
       strokeWidth="1.8"
       strokeLinecap="round"
+    />
+  </svg>
+);
+
+const MailIcon = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path
+      d="M4 6h16v12H4zm0 1 8 6 8-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );
@@ -50,26 +58,45 @@ export const Header: React.FC = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const lastY = useRef(0);
-  // Keep the bar visible while a nav click is scrolling the page
-  const holdUntil = useRef(0);
+  const [idle, setIdle] = useState(false);
 
-  // Scroll state: glass on scroll, hide on the way down, show on the way up,
-  // and the active section = last anchor that crossed the nav line.
+  // Sticky bars read this to move up while the header is tucked away
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-nav-hidden", idle);
+  }, [idle]);
+
+  // Hide when idle; scrolling or moving the pointer to the top brings it back
+  useEffect(() => {
+    let timer = 0;
+    const wake = () => {
+      setIdle(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setIdle(true), IDLE_MS);
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (e.clientY < NAV_OFFSET) wake();
+    };
+    wake();
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("pointermove", onPointer);
+    };
+  }, [pathname]);
+
+  // Scroll state: glass pill on scroll, and the active section = lowest anchor
+  // that crossed the nav line.
   useEffect(() => {
     let raf = 0;
     let activeY = Number.NEGATIVE_INFINITY;
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      const delta = y - lastY.current;
       setScrolled(y > 48);
-      if (Date.now() < holdUntil.current) setHidden(false);
-      else if (Math.abs(delta) > 6) setHidden(delta > 0 && y > 240);
-      lastY.current = y;
 
       if (pathname !== "/") return;
       // Rect reads force layout while scroll-linked transforms are animating,
@@ -78,9 +105,13 @@ export const Header: React.FC = () => {
       activeY = y;
       const line = NAV_OFFSET + window.innerHeight * 0.25;
       let current = "";
+      let nearest = Number.NEGATIVE_INFINITY;
       for (const { id } of NAV_LINKS) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= line && top > nearest) {
+          nearest = top;
+          current = id;
+        }
       }
       setActive(current);
     };
@@ -110,7 +141,6 @@ export const Header: React.FC = () => {
 
   useEffect(() => {
     setMenuOpen(false);
-    setHidden(false);
     if (pathname.startsWith("/projects")) setActive("projects");
     else if (pathname !== "/") setActive("");
   }, [pathname]);
@@ -118,25 +148,19 @@ export const Header: React.FC = () => {
   const goTo = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     setMenuOpen(false);
-    holdUntil.current = Date.now() + 1800;
     if (pathname === "/" && scrollToSection(id)) return;
     navigate(`/#${id}`);
   };
 
-  // Routes whose first screen is full-bleed media (home + 404)
-  const isKnownPage =
-    pathname === "/projects" ||
-    pathname === "/resume" ||
-    pathname.startsWith("/projects/");
-  const overMedia = !isKnownPage && !scrolled && !menuOpen;
+  // At the top of the home page the bar sits bare on the dark hero
+  const overHero = pathname === "/" && !scrolled && !menuOpen;
 
   return (
     <header
       className={[
         styles.header,
-        (scrolled || menuOpen) && styles.scrolled,
-        overMedia && styles.overMedia,
-        hidden && !menuOpen && styles.hidden,
+        overHero && styles.overHero,
+        idle && !menuOpen && styles.idle,
       ]
         .filter(Boolean)
         .join(" ")}
@@ -144,15 +168,9 @@ export const Header: React.FC = () => {
     >
       <div className={styles.inner}>
         <Link to="/" className={styles.logo} aria-label="Ricky Chen — home">
-          <img
-            src="/logo192.png"
-            alt=""
-            width={44}
-            height={44}
-            className={styles.logoImg}
-            decoding="async"
-          />
+          Ricky Chen
         </Link>
+        <span className={styles.rule} aria-hidden="true" />
 
         <nav className={styles.nav} aria-label="Main navigation">
           <LayoutGroup id="main-nav">
@@ -166,14 +184,14 @@ export const Header: React.FC = () => {
                   .join(" ")}
                 aria-current={active === id ? "location" : undefined}
               >
+                {label}
                 {active === id && (
                   <motion.span
-                    layoutId="nav-pill"
-                    className={styles.navPill}
+                    layoutId="nav-line"
+                    className={styles.navLine}
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 )}
-                <span className={styles.navText}>{label}</span>
               </a>
             ))}
           </LayoutGroup>
@@ -182,7 +200,7 @@ export const Header: React.FC = () => {
         <div className={styles.actions}>
           <button
             type="button"
-            className={styles.iconBtn}
+            className={styles.round}
             onClick={toggle}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
@@ -199,11 +217,17 @@ export const Header: React.FC = () => {
               </motion.span>
             </AnimatePresence>
           </button>
-          <Link to="/resume" className={styles.resume} data-magnetic="">
-            Résumé
-          </Link>
+          <a
+            href="/#contact"
+            onClick={(e) => goTo(e, "contact")}
+            className={styles.round}
+            aria-label="Contact Ricky"
+            title="Contact Ricky"
+          >
+            <MailIcon />
+          </a>
           <button
-            className={styles.menuBtn}
+            className={`${styles.round} ${styles.menuBtn}`}
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}

@@ -2,10 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
 import { RevealText } from "@/components/motion/RevealText/RevealText";
-import { FLOW_MEDIA } from "@/config/flowMedia";
+import { FLOW_MEDIA, PAGE_PHOTOS, withPhoto } from "@/config/flowMedia";
 import styles from "./NotFound.module.css";
 
-const SIGNAL = FLOW_MEDIA.signalLost;
+const SIGNAL = withPhoto(
+  FLOW_MEDIA.signalLost,
+  PAGE_PHOTOS.notFound,
+  "A road disappearing into fog",
+);
 
 export const NotFound: React.FC = () => (
   <div className={styles.page}>

@@ -1,105 +1,103 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { Section } from "@/components/layout/Section/Section";
-import { RevealText } from "@/components/motion/RevealText/RevealText";
-import { WorkCard } from "@/components/domain/WorkCard/WorkCard";
-import { sitePlateForProject } from "@/config/flowMedia";
+import { PROJECT_CATEGORY_LABEL } from "@/config/site-defaults";
+import { WORK_FEATURES, type WorkFeature } from "@/data/home";
 import { useProfile } from "@/contexts";
 import type { Project } from "@/types/domain";
 import styles from "./ProjectsSection.module.css";
 
-type Filter = "all" | Project["category"];
+interface WorkSlideProps {
+  project: Project;
+  feature: WorkFeature;
+  index: number;
+  total: number;
+}
 
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "fullstack", label: "Fullstack" },
-  { key: "ai", label: "AI" },
-  { key: "web", label: "Web" },
-  { key: "backend", label: "Backend" },
-  { key: "mobile", label: "Mobile" },
-];
+const two = (n: number) => String(n).padStart(2, "0");
 
-/* Staggered editorial rhythm — repeats every four works */
-const LAYOUT = [
-  { cls: "slotA", shape: "landscape" },
-  { cls: "slotB", shape: "portrait" },
-  { cls: "slotC", shape: "portrait" },
-  { cls: "slotD", shape: "landscape" },
-] as const;
-
-const MAX_ON_HOME = 6;
-
-export const ProjectsSection: React.FC = () => {
-  const { profile } = useProfile();
-  const [filter, setFilter] = useState<Filter>("all");
-
-  const all = profile?.projects ?? [];
-  const ids = all.map((p) => p.id);
-  const filtered =
-    filter === "all" ? all : all.filter((p) => p.category === filter);
-  const shown = filtered.slice(0, MAX_ON_HOME);
-  const available = FILTERS.filter(
-    (f) => f.key === "all" || all.some((p) => p.category === f.key),
-  );
-
-  return (
-    <Section id="projects" label="Projects" tone="sand" stack>
-      <div className={styles.head}>
-        <RevealText
-          as="h2"
-          className={styles.heading}
-          lines={["Selected", <em key="w">projects.</em>]}
-        />
-        <div
-          className={styles.filters}
-          role="group"
-          aria-label="Filter projects"
-        >
-          {available.map(({ key, label }) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={filter === key}
-              className={[styles.filterBtn, filter === key && styles.active]
-                .filter(Boolean)
-                .join(" ")}
-              onClick={() => setFilter(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+const WorkSlide: React.FC<WorkSlideProps> = ({
+  project,
+  feature,
+  index,
+  total,
+}) => (
+  <article
+    className={`${styles.card} ${index % 2 ? "band-ink" : ""}`}
+    style={{ "--i": index } as React.CSSProperties}
+  >
+    <div className={styles.copy}>
+      <div className={styles.meta}>
+        <span>
+          {two(index + 1)} / {two(total)}
+        </span>
+        <span>{PROJECT_CATEGORY_LABEL[project.category]}</span>
       </div>
 
-      {shown.length === 0 ? (
-        <p className={styles.empty}>No projects in this category yet.</p>
-      ) : (
-        <div className={styles.grid} key={filter}>
-          {shown.map((project, i) => {
-            const slot = LAYOUT[i % LAYOUT.length];
-            return (
-              <WorkCard
-                key={project.id}
-                project={project}
-                plate={sitePlateForProject(ids, project.id, project.title)}
-                shape={slot.shape}
-                className={styles[slot.cls]}
-              />
-            );
-          })}
-        </div>
-      )}
+      <div className={styles.body}>
+        <h3 className={styles.name}>{feature.name}</h3>
+        <p className={styles.sub}>{project.title}</p>
+        <p className={styles.desc}>{project.description}</p>
+        <ul className={styles.tags} aria-label="Technologies">
+          {project.technologies.slice(0, 4).map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
 
-      {all.length > 0 && (
-        <div className={styles.more}>
-          <Link to="/projects" className={styles.moreLink}>
-            <span>View all {all.length} projects</span>
-            <span className={styles.moreArrow} aria-hidden="true">
-              →
-            </span>
-          </Link>
-        </div>
+      <div className={styles.foot}>
+        {feature.stat ? (
+          <p className={styles.stat}>
+            <strong>{feature.stat.value}</strong>
+            <span>{feature.stat.label}</span>
+          </p>
+        ) : (
+          <span />
+        )}
+        <Link to={`/projects/${project.id}`} className={styles.more}>
+          View case study <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </div>
+
+    <div className={styles.visual}>
+      <img
+        src={feature.image}
+        alt={feature.alt}
+        width={1600}
+        height={1280}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </article>
+);
+
+/** Case studies that stack on top of each other as you scroll */
+export const ProjectsSection: React.FC = () => {
+  const { profile } = useProfile();
+  const all = profile?.projects ?? [];
+  const slides = WORK_FEATURES.flatMap((feature) => {
+    const project = all.find((p) => p.id === feature.projectId);
+    return project ? [{ project, feature }] : [];
+  });
+
+  return (
+    <section id="projects" className={styles.section} aria-label="Projects">
+      <h2 className={styles.srOnly}>Selected work</h2>
+      {slides.map(({ project, feature }, i) => (
+        <WorkSlide
+          key={project.id}
+          project={project}
+          feature={feature}
+          index={i}
+          total={slides.length}
+        />
+      ))}
+      {all.length > slides.length && (
+        <Link to="/projects" className={styles.all}>
+          View all {all.length} projects →
+        </Link>
       )}
-    </Section>
+    </section>
   );
 };

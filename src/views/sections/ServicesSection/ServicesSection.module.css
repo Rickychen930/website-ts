@@ -1,0 +1,123 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-y) var(--space-4);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.list {
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.row h3 {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.row[data-active="true"] h3 {
+  transform: translateX(var(--space-3));
+}
+
+.thumb {
+  display: none;
+}
+
+.num {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+.row p {
+  font-size: var(--text-sm);
+}
+
+.row .tools {
+  margin-top: var(--space-2);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+.preview {
+  position: sticky;
+  top: var(--header-h);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+}
+
+.preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-med) ease;
+}
+
+.preview img[data-active="true"] {
+  opacity: 1;
+}
+
+.preview span {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--hero-card);
+  color: var(--hero-card-ink);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+@media (width <= 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 32px 1fr;
+  }
+
+  .row > div {
+    grid-column: 2;
+  }
+
+  .thumb {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .row[data-active="true"] h3 {
+    transform: none;
+  }
+}

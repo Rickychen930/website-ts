@@ -452,26 +452,6 @@ const INTENTS: Intent[] = [
     }),
   },
   {
-    id: "atlas",
-    patterns: [
-      "atlas",
-      "hardware",
-      "cpu",
-      "gpu",
-      "ram",
-      "ssd",
-      "chip",
-      "motherboard",
-      "under the hood",
-      "iot",
-      "electronics",
-    ],
-    answer: (p) => ({
-      reply: `The Hardware atlas (/#atlas) walks through ten parts of the machine the code runs on — CPU, GPU, RAM, SSD, fibre, network switch and more. It nods to ${firstName(p)}'s Internet of Things background from his BINUS degree.`,
-      chips: ["What's his tech stack?", "Where did he study?"],
-    }),
-  },
-  {
     id: "site",
     patterns: [
       "this site",
@@ -488,7 +468,7 @@ const INTENTS: Intent[] = [
     ],
     answer: () => ({
       reply:
-        "This site is a React 19 + TypeScript app with Framer Motion and Lenis for the motion, and an Express/Node backend behind me and the contact form. Sections: About, Projects, Experience (/#work), Credentials, Skills (/#stack), the Hardware atlas (/#atlas) and Contact (/#contact).",
+        "This site is a React 19 + TypeScript app with Framer Motion and Lenis for the motion, and an Express/Node backend behind me and the contact form. Sections: Work, Services (/#stack), About, Résumé (/#work), Credentials and Contact (/#contact).",
       chips: ["Show me recent projects", "What's his tech stack?"],
     }),
   },

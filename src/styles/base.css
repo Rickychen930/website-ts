@@ -24,6 +24,7 @@ body {
     color 0.3s ease;
   font-family: var(--font-body);
   background-color: var(--bg-base);
+  background-image: var(--paper-gradient);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -137,10 +138,10 @@ h4,
 h5,
 h6 {
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 0.98;
   font-family: var(--font-display);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 
@@ -240,9 +241,15 @@ button {
 }
 
 /* Cream band — remaps every token, components flip automatically */
-.band-sand {
+.band-sand,
+.band-ink {
   background: var(--bg-base);
   color: var(--text-primary);
+}
+
+/* Outranks module `background` shorthands on the same element */
+html .band-ink {
+  background-image: var(--band-gradient);
 }
 
 /* Pointer micro-interactions (vars written by usePointerFx) */
@@ -347,4 +354,33 @@ button {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Text rises in as it enters the screen (browsers with scroll timelines) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main :is(h2, h3, h4, details, figure, blockquote),
+    main :is(h2, h3) + p {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+/* Header is auto-hidden: sticky bars slide up into its place */
+:root[data-nav-hidden] {
+  --nav-height: 0px;
+}
+
+/* Rotated decorations must not widen the page */
+main {
+  overflow-x: clip;
 }

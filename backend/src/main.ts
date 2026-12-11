@@ -26,6 +26,10 @@ dotenv.config({ path: envPath });
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+// Behind nginx on the same host: take the visitor's address from its header,
+// otherwise every visitor shares one rate-limit bucket
+app.set("trust proxy", "loopback");
+
 // Security Middleware
 app.use(
   helmet({

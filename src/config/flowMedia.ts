@@ -7,6 +7,8 @@
  * motion). Until a file exists the UI renders a circuit-trace placeholder.
  */
 
+import { WORK_FEATURES } from "@/data/home";
+
 export type FlowMediaKind = "image" | "video";
 export type FlowMediaTheme = "infra" | "hardware" | "signal" | "city";
 
@@ -25,6 +27,8 @@ export interface FlowMediaItem {
   readonly aspect: "16:9" | "9:16" | "1:1" | "4:5";
   /** Prompt to paste into Google Flow */
   readonly prompt: string;
+  /** Set when the file lives outside the Flow folder */
+  readonly src?: string;
 }
 
 export const FLOW_MEDIA_BASE = "/media/flow";
@@ -176,116 +180,6 @@ export const FLOW_MEDIA = {
     aspect: "16:9",
     prompt: `A large curved monitor in a dark control room showing abstract glowing charts and graphs, no readable text, reflections on the desk, slow push-in, ${STYLE}.`,
   },
-  cpu: {
-    id: "atlas-cpu",
-    kind: "video",
-    theme: "hardware",
-    title: "CPU",
-    subtitle: "x86-64 · 16 cores",
-    caption: "The thinker",
-    alt: "A bare processor package with a brushed metal heat spreader and gold contact pads, lit by a sweeping cyan light",
-    aspect: "9:16",
-    prompt: `A bare processor package with a brushed metal heat spreader and gold contact pads, slow orbit, cyan light sweeping across the lid, ${STYLE}.`,
-  },
-  gpu: {
-    id: "atlas-gpu",
-    kind: "video",
-    theme: "hardware",
-    title: "GPU",
-    subtitle: "Thousands of cores",
-    caption: "Trains the models",
-    alt: "A graphics card with two spinning fans and a thin cyan light strip",
-    aspect: "9:16",
-    prompt: `A graphics card with two fans spinning smoothly, black shroud, a thin cyan light strip glowing, slow lateral dolly, ${STYLE}.`,
-  },
-  ram: {
-    id: "atlas-ram",
-    kind: "video",
-    theme: "hardware",
-    title: "Memory",
-    subtitle: "DDR5 · 6400 MT/s",
-    caption: "Short-term recall",
-    alt: "A DDR5 memory module with aluminium heat spreaders and a gold edge connector, a cyan light pulse running along it",
-    aspect: "9:16",
-    prompt: `A DDR5 memory module with aluminium heat spreaders and gold edge connector, slow push-in, cyan light pulse running along the spreader, ${STYLE}.`,
-  },
-  ssd: {
-    id: "atlas-ssd",
-    kind: "video",
-    theme: "hardware",
-    title: "Storage",
-    subtitle: "NVMe · Gen 4",
-    caption: "Long-term memory",
-    alt: "An NVMe drive with a green PCB and controller chips, with a faint cyan activity glow",
-    aspect: "9:16",
-    prompt: `An NVMe drive with a green PCB and controller chips, slow orbit, tiny cyan activity glow on the chips, ${STYLE}.`,
-  },
-  network: {
-    id: "atlas-network-switch",
-    kind: "video",
-    theme: "infra",
-    title: "Network switch",
-    subtitle: "10 GbE · 48 ports",
-    caption: "Moves every packet",
-    alt: "The front of a 48-port network switch with blinking cyan and green link lights and patch cables",
-    aspect: "9:16",
-    prompt: `The front panel of a 48-port network switch, rows of ethernet ports with blinking cyan and green link LEDs, a few patch cables in sharp focus, slow lateral dolly, ${STYLE}.`,
-  },
-  sbc: {
-    id: "atlas-single-board",
-    kind: "video",
-    theme: "hardware",
-    title: "Single-board computer",
-    subtitle: "ARM · GPIO",
-    caption: "Where IoT starts",
-    alt: "A bare ARM single-board computer with a GPIO header and a blinking cyan status LED",
-    aspect: "9:16",
-    prompt: `A bare ARM single-board computer with a GPIO header, USB ports and a small chip, slow top-down drift, a status LED blinking cyan, ${STYLE}.`,
-  },
-  keyboard: {
-    id: "atlas-keyboard",
-    kind: "video",
-    theme: "hardware",
-    title: "Mechanical keyboard",
-    subtitle: "Tactile switches",
-    caption: "Where code begins",
-    alt: "A mechanical keyboard with PBT keycaps and cyan backlight as one key presses and springs back",
-    aspect: "9:16",
-    prompt: `Slow push-in over a premium dark mechanical keyboard with PBT keycaps and soft cyan backlight glowing under the keys; one key presses down and springs back in slow motion, ${STYLE}.`,
-  },
-  fibre: {
-    id: "atlas-fibre",
-    kind: "video",
-    theme: "signal",
-    title: "Fibre link",
-    subtitle: "Light-speed",
-    caption: "1310 nm",
-    alt: "A single fibre-optic cable and connector with a bright cyan pulse of light travelling along the strand",
-    aspect: "9:16",
-    prompt: `Vertical macro of a single fibre optic cable and its connector, a bright cyan pulse of light travelling along the strand, slow push-in, soft bokeh, ${STYLE}.`,
-  },
-  microcontroller: {
-    id: "atlas-microcontroller",
-    kind: "video",
-    theme: "hardware",
-    title: "Microcontroller",
-    subtitle: "C++ · sensors",
-    caption: "M-arkir & L-emot",
-    alt: "A microcontroller dev board on a breadboard with jumper wires, a sensor and a blinking cyan LED",
-    aspect: "9:16",
-    prompt: `A small microcontroller dev board on a breadboard with jumper wires and a sensor, slow macro push-in, tiny LED blinking cyan, ${STYLE}.`,
-  },
-  smartphone: {
-    id: "atlas-smartphone",
-    kind: "video",
-    theme: "hardware",
-    title: "Smartphone",
-    subtitle: "iOS · Android",
-    caption: "Apps in pockets",
-    alt: "A smartphone on a dark desk with a glowing cyan app interface and soft window reflections",
-    aspect: "9:16",
-    prompt: `A modern phone lying on a dark desk, screen glowing with an abstract cyan app interface, slow orbiting camera, soft window reflections on the glass, ${STYLE}.`,
-  },
 } as const satisfies Record<string, FlowMediaItem>;
 
 export type FlowMediaKey = keyof typeof FLOW_MEDIA;
@@ -302,25 +196,12 @@ export const PROJECT_SITE_PLATES: readonly FlowMediaItem[] = [
   FLOW_MEDIA.signalLost,
 ];
 
-/** Hardware atlas — the machine, part by part, on the home page */
-export const HARDWARE_ATLAS: readonly FlowMediaItem[] = [
-  FLOW_MEDIA.cpu,
-  FLOW_MEDIA.gpu,
-  FLOW_MEDIA.ram,
-  FLOW_MEDIA.ssd,
-  FLOW_MEDIA.network,
-  FLOW_MEDIA.fibre,
-  FLOW_MEDIA.sbc,
-  FLOW_MEDIA.microcontroller,
-  FLOW_MEDIA.keyboard,
-  FLOW_MEDIA.smartphone,
-];
-
 export const flowSrc = (item: FlowMediaItem): string =>
+  item.src ??
   `${FLOW_MEDIA_BASE}/${item.id}.${item.kind === "video" ? "mp4" : "jpg"}`;
 
 export const flowPoster = (item: FlowMediaItem): string =>
-  `${FLOW_MEDIA_BASE}/${item.id}.jpg`;
+  item.src ?? `${FLOW_MEDIA_BASE}/${item.id}.jpg`;
 
 export const sitePlateFor = (index: number): FlowMediaItem =>
   PROJECT_SITE_PLATES[
@@ -328,18 +209,67 @@ export const sitePlateFor = (index: number): FlowMediaItem =>
       PROJECT_SITE_PLATES.length
   ];
 
+const cover = (name: string): string => `/media/studio/cover-${name}.webp`;
+
+/** Keep the plate's text, swap the picture for a still photo */
+export const withPhoto = (
+  item: FlowMediaItem,
+  src: string,
+  alt: string,
+): FlowMediaItem => ({ ...item, kind: "image", src, alt });
+
+/** One Unsplash photo per project that is not featured on the home page */
+const PROJECT_COVERS: Record<string, string> = {
+  "project-7": "mark-ir",
+  "project-4": "kabisa",
+  "project-christina": "christina",
+  "project-3": "bottani",
+  "project-5": "reguards",
+  "project-6": "phowto",
+  "project-8": "lemot",
+  "project-wa-garden": "wa-garden",
+  "project-wa-event": "wa-event",
+  "project-wa-electrician": "wa-electrician",
+  "project-wa-dental": "wa-dental",
+  "project-wa-cleaning": "wa-cleaning",
+  "project-wa-bakery": "wa-bakery",
+  "project-wa-bridal": "wa-bridal",
+  "project-wa-fashion": "wa-fashion",
+  "project-wa-photo": "wa-photo",
+  "project-wa-acai": "wa-acai",
+  "project-wa-homes": "wa-homes",
+  "project-wa-flowline": "wa-flowline",
+  "project-wa-cuore": "wa-cuore",
+  "project-wa-makeup": "wa-makeup",
+  "project-wa-kals": "wa-kals",
+  "project-wa-wash": "wa-wash",
+  "project-wa-kogarah-auto": "wa-auto",
+};
+
+export const PAGE_PHOTOS = {
+  projects: cover("hero-projects"),
+  notFound: cover("hero-404"),
+} as const;
+
 /** Stable site plate for a project, based on its position in the full list */
 export const sitePlateForProject = (
   projectIds: readonly string[],
   projectId: string,
   title = "",
-): FlowMediaItem =>
-  // The chatbot project wears its own mascot instead of a plate
-  /^kobi\b/i.test(title)
-    ? MASCOT.avatar
-    : sitePlateFor(Math.max(0, projectIds.indexOf(projectId)));
+): FlowMediaItem => {
+  const plate = sitePlateFor(Math.max(0, projectIds.indexOf(projectId)));
+  // Featured projects keep the same photo as on the home page
+  const featured = WORK_FEATURES.find(
+    (w) =>
+      w.projectId === projectId ||
+      title.toLowerCase().startsWith(w.name.toLowerCase()),
+  );
+  if (featured) return withPhoto(plate, featured.image, featured.alt);
+  const own = PROJECT_COVERS[projectId];
+  return own ? withPhoto(plate, cover(own), title) : plate;
+};
 
-/** Marquee ribbons: the stack I ship with, and the parts it runs on */
+/** Marquee ribbon: the stack I ship with */
 export const STACK_NAMES = [
   "Python",
   "TypeScript",
@@ -352,8 +282,6 @@ export const STACK_NAMES = [
   "Docker",
   "REST APIs",
 ] as const;
-
-export const HARDWARE_NAMES = HARDWARE_ATLAS.map((h) => h.title);
 
 /**
  * Chatbot mascot — "Kobi" the quokka. Generate in Google Flow with the same

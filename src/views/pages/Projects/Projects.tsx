@@ -5,7 +5,12 @@ import { WorkCard } from "@/components/domain/WorkCard/WorkCard";
 import { RevealMedia } from "@/components/motion/RevealMedia/RevealMedia";
 import { RevealText } from "@/components/motion/RevealText/RevealText";
 import { FlowMedia } from "@/components/ui/FlowMedia/FlowMedia";
-import { FLOW_MEDIA, sitePlateForProject } from "@/config/flowMedia";
+import {
+  FLOW_MEDIA,
+  PAGE_PHOTOS,
+  sitePlateForProject,
+  withPhoto,
+} from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
 import { useSEO } from "@/hooks/useSEO";
 import type { Project } from "@/types/domain";
@@ -85,7 +90,11 @@ export const Projects: React.FC = () => {
         </header>
 
         <RevealMedia
-          item={FLOW_MEDIA.dataCampus}
+          item={withPhoto(
+            FLOW_MEDIA.dataCampus,
+            PAGE_PHOTOS.projects,
+            "A small team working together on laptops",
+          )}
           frameClassName={styles.heroFrame}
           parallax={20}
           priority

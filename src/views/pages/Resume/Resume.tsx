@@ -27,6 +27,13 @@ const formatDate = (date?: string) =>
       })
     : "";
 
+/** "Master of AI" + "AI" must not read "Master of AI in AI" */
+const degreeLine = (degree: string, field: string): string => {
+  const [subject, detail] = field.split(" (");
+  if (!degree.includes(subject)) return `${degree} in ${field}`;
+  return detail ? `${degree} (${detail}` : degree;
+};
+
 export const Resume: React.FC = () => {
   const { profile, isLoading } = useProfile();
 
@@ -149,7 +156,7 @@ export const Resume: React.FC = () => {
                     </span>
                     <div>
                       <strong className={styles.entryTitle}>
-                        {a.degree} in {a.field}
+                        {degreeLine(a.degree, a.field)}
                       </strong>
                       <span className={styles.entryCompany}>
                         {a.institution}

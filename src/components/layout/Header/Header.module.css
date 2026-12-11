@@ -1,118 +1,113 @@
-/* Floating glass pill navbar (Web Architech w26 navbar) */
+/* Site navbar — Web Architech's glass bar, full width: bare over the home
+   hero, dark once the page scrolls. White on black in both themes. */
 .header {
   position: fixed;
-  top: var(--space-3);
+  top: 0;
   right: 0;
   left: 0;
   z-index: var(--z-nav);
-  padding: 0 var(--space-4);
   pointer-events: none;
-  transition: transform 0.45s var(--ease-out);
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.4s ease;
 }
 
-/* Slides away while reading down, returns on the way up */
-.hidden {
-  transform: translateY(calc(-100% - var(--space-4)));
+/* Tucked away after a few seconds without scrolling */
+.idle {
+  opacity: 0;
+  transform: translateY(-100%);
+  transition:
+    transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.8s ease;
+}
+
+.idle:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .idle:hover {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .inner {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: var(--space-6);
-  max-width: 1120px;
-  min-height: 60px;
-  margin: 0 auto;
-  padding: 6px var(--space-2) 6px 10px;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-nav);
-  background: var(--glass-nav);
-  color: var(--text-primary);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+  gap: var(--space-4);
+  padding: 10px var(--space-5);
+  border-bottom: 1px solid var(--media-glass-border);
+  background-color: var(--nav-glass);
+  color: var(--on-media);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
   pointer-events: auto;
   transition:
-    background var(--dur-med) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out);
+    padding 0.5s var(--ease-out),
+    background-color 0.5s ease,
+    -webkit-backdrop-filter 0.5s ease,
+    backdrop-filter 0.5s ease;
 }
 
-.scrolled .inner {
-  background: var(--glass-fill-strong);
-  box-shadow: var(--shadow-md);
-}
-
-/* Over hero photography the pill always reads light-on-dark */
-.overMedia .inner {
-  border-color: var(--media-glass-border);
-  background: var(--media-glass);
-  color: var(--on-media);
+/* At the top of the home page: no fill, same edges as the hero content */
+.overHero .inner {
+  padding: var(--space-5) var(--space-7) var(--space-3);
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(0) saturate(100%);
+  backdrop-filter: blur(0) saturate(100%);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-full);
+  min-height: 48px;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 
-.logoImg {
-  display: block;
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  transition: transform 0.4s var(--ease-spring);
-}
-
-.logo:hover .logoImg {
-  transform: rotate(-8deg) scale(1.08);
+/* The small double rule beside the wordmark */
+.rule {
+  width: 26px;
+  height: 7px;
+  border-block: 1.5px solid var(--on-media-muted);
 }
 
 .nav {
   display: flex;
-  justify-content: center;
-  gap: var(--space-1);
+  gap: var(--space-6);
+  margin-left: auto;
 }
 
 .navLink {
   display: inline-flex;
   position: relative;
   align-items: center;
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
-  opacity: 0.72;
-  transition:
-    opacity var(--dur-fast) ease,
-    background var(--dur-fast) ease,
-    scale var(--dur-press) var(--ease-spring);
-}
-
-.navLink:hover {
-  background: var(--glass-fill);
-}
-
-.navText {
-  position: relative;
-}
-
-/* Active pill slides between links (framer layoutId) */
-.navPill {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  background: var(--accent-glow);
-}
-
-.overMedia .navPill {
-  border-color: var(--media-glass-border);
-  background: var(--media-accent-ring);
+  min-height: 48px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  transition: opacity var(--dur-fast) ease;
 }
 
 .navLink:hover,
 .navActive {
   opacity: 1;
+}
+
+/* Underline slides between links (framer layoutId) */
+.navLine {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  height: 2px;
+  background: var(--media-accent);
 }
 
 .actions {
@@ -121,68 +116,42 @@
   gap: var(--space-2);
 }
 
-.iconBtn {
+.round {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--media-glass-border);
+  border-radius: var(--radius-full);
   transition:
     background var(--dur-fast) ease,
+    color var(--dur-fast) ease,
     scale var(--dur-press) var(--ease-spring);
 }
 
-.iconBtn:hover {
-  background: var(--glass-fill);
+.round:hover {
+  background: var(--media-accent);
+  color: var(--media-cta-ink);
+}
+
+.round:active {
+  scale: var(--press-scale);
 }
 
 .iconSwap {
   display: inline-flex;
 }
 
-.resume {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-md);
-  background: var(--cta-bg);
-  color: var(--cta-ink);
-  font-size: 0.85rem;
-  font-weight: 700;
-  transition:
-    background var(--dur-fast) ease,
-    transform var(--dur-fast) ease,
-    translate 0.35s var(--ease-spring),
-    scale var(--dur-press) var(--ease-spring);
-}
-
-.overMedia .resume {
-  background: var(--media-cta-bg);
-  color: var(--media-cta-ink);
-}
-
-.resume:hover {
-  background: var(--cta-hover);
-  transform: translateY(-1px);
-}
-
 .menuBtn {
   display: none;
-  position: relative;
-  width: 44px;
-  height: 44px;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: 7px;
-  border-radius: var(--radius-md);
 }
 
 .menuLine {
   display: block;
-  width: 22px;
+  width: 20px;
   height: 2px;
   border-radius: 2px;
   background: currentcolor;
@@ -201,13 +170,16 @@
   display: flex;
   position: fixed;
   z-index: -1;
-  padding: calc(var(--header-h) + var(--space-8)) var(--container-pad)
-    var(--space-8);
-  background: var(--bg-deep);
-  color: var(--text-primary);
+  padding: calc(var(--header-h) + var(--space-8)) var(--space-6)
+    calc(var(--space-9) + var(--space-8)); /* clears the chat launcher */
+
+  overflow-y: auto;
+  background: var(--overlay-chapter);
+  color: var(--on-media);
   inset: 0;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--space-6);
   pointer-events: auto;
 }
 
@@ -216,50 +188,56 @@
   flex-direction: column;
 }
 
-.mobileCta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  border-radius: var(--radius-md);
-  background: var(--cta-bg);
-  color: var(--cta-ink);
-  font-weight: 700;
-}
-
 .mobileLink {
   display: flex;
-  align-items: baseline;
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--border);
+  align-items: center;
+  min-height: 64px;
+  border-bottom: 1px solid var(--media-glass-border);
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-@media (width <= 1080px) {
-  .nav {
-    gap: var(--space-4);
-  }
+.mobileCta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--media-cta-bg);
+  color: var(--media-cta-ink);
+  font-weight: 700;
 }
 
 @media (width <= 900px) {
-  .inner {
-    grid-template-columns: 1fr auto;
-  }
-
-  .nav,
-  .resume {
+  .nav {
     display: none;
   }
 
+  .actions {
+    margin-left: auto;
+  }
+
   .menuBtn {
-    display: flex;
+    display: inline-flex;
+  }
+
+  .overHero .inner {
+    padding-inline: var(--space-6);
   }
 }
 
-.navLink:active,
-.iconBtn:active,
-.resume:active {
-  scale: var(--press-scale);
+@media (width <= 420px) {
+  .rule {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .idle,
+  .inner {
+    transition: none;
+  }
 }

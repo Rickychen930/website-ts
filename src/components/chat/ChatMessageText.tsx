@@ -8,7 +8,7 @@ interface ChatMessageTextProps {
 
 // Site paths (/projects, /projects/:id, /resume, /#contact …) and https links
 const TOKEN =
-  /(https?:\/\/[^\s)]+|\/#(?:about|projects|work|atlas|stack|contact)\b|\/projects(?:\/[A-Za-z0-9_-]+)?|\/resume\b)/g;
+  /(https?:\/\/[^\s)]+|\/#(?:about|projects|work|stack|contact)\b|\/projects(?:\/[A-Za-z0-9_-]+)?|\/resume\b)/g;
 
 /** Plain text with in-site paths turned into links */
 export const ChatMessageText: React.FC<ChatMessageTextProps> = ({
