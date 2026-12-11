@@ -6,7 +6,7 @@ Konteks proyek untuk Claude / Cursor saat mengedit **website-ts**. Baca ini sebe
 
 ## Apa proyek ini?
 
-Portfolio fullstack **TypeScript**: React 19 (port 3000) + Express 5 + MongoDB (port 4000). Arsitektur **MVC + Clean Architecture**, UI **component-based**, styling **token-driven** (tema **Monochrome** — hitam-putih murni: hitam #050505 + putih, hierarki lewat value abu-abu; band "paper" putih; foto/video di-desaturate lewat CSS di `FlowMedia`).
+Portfolio fullstack **TypeScript**: React 19 (port 3000) + Express 5 + MongoDB (port 4000). Arsitektur **MVC + Clean Architecture**, UI **component-based**, styling **token-driven** (tema **Monochrome** — UI hitam-putih murni: hitam #050505 + putih, hierarki lewat value abu-abu; band "paper" putih; foto/video tetap berwarna).
 
 **Owner content:** Ricky Chen — fullstack / AI engineer, Sydney.
 

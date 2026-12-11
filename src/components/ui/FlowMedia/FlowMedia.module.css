@@ -34,9 +34,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-
-  /* Monochrome site: all photography and footage is desaturated here */
-  filter: grayscale(1) contrast(1.1) brightness(0.96);
   transition: transform var(--dur-slow) var(--ease-arch);
 }
 

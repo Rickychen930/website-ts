@@ -113,7 +113,6 @@
   border-radius: var(--radius-full);
   object-fit: cover;
   background: var(--media-cta-ink);
-  filter: grayscale(1) contrast(1.05);
 }
 
 .mascot_full {
