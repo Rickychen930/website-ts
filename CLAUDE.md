@@ -19,7 +19,6 @@ npm run dev              # FE + BE bersamaan
 npm run lint             # ESLint src (max-warnings 0)
 npm run test:ci          # Jest + coverage
 npm run build:all        # Production FE + BE
-npm run seed             # Seed MongoDB
 npm run css:check        # Cek hardcoded CSS
 ```
 
@@ -36,7 +35,7 @@ src/views/components/layout/   → Section, Header, Footer
 src/views/components/domain/   → ProjectCard, ExperienceItem, …
 src/components/      → shared non-MVC (effects, a11y widgets)
 src/contexts/        → state + data loading (ProfileContext → ProfileService)
-src/services/        → ProfileService (konten bundel), chat/kontak/admin API
+src/services/        → ProfileService (konten bundel), chat/kontak API
 src/data/            → profile.ts = konten portfolio statis (tanpa DB)
 src/models/          → ProfileModel (immutable domain class)
 src/types/domain.ts  → semua tipe profil

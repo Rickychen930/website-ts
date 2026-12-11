@@ -3,7 +3,7 @@
  *
  * The public site no longer fetches a profile from the API: the content lives
  * in `@/data/profile` and is built into the app, so it renders instantly and
- * works offline. The backend remains for chat, contact and admin only.
+ * works offline. The backend remains for chat and contact only.
  */
 
 import { PROFILE } from "@/data/profile";

@@ -145,10 +145,6 @@ Lihat [docs/README.md](./docs/README.md) untuk daftar lengkap dokumentasi.
 - `npm run docker:run` - Start with Docker Compose
 - `npm run docker:stop` - Stop Docker containers
 
-### Database
-
-- `npm run seed` - Seed database with sample data
-
 ## 🌐 Environment Variables
 
 Lihat file `config/env.example` untuk daftar lengkap environment variables yang diperlukan.
