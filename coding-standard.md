@@ -179,13 +179,11 @@ export const Button: React.FC<ButtonProps> = ({
 
 ### Global styles
 
-| File                      | Isi                   |
-| ------------------------- | --------------------- |
-| `design-tokens.css`       | Semua variabel        |
-| `base.css`                | Reset, body, headings |
-| `layout-system.css`       | Container, utilities  |
-| `accessibility.css`       | Focus, skip, contrast |
-| `mobile-enhancements.css` | Touch, mobile tweaks  |
+| File                | Isi                   |
+| ------------------- | --------------------- |
+| `design-tokens.css` | Semua variabel        |
+| `base.css`          | Reset, body, headings |
+| `accessibility.css` | Focus, skip, contrast |
 
 ---
 

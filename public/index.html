@@ -38,7 +38,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Ricky Chen — Software Engineer · AI &amp; Full-Stack Developer, Sydney" />
     <meta property="og:description" content="Sydney-based software engineer and Master of AI candidate (UTS). Ex-Samsung R&amp;D. Builds LLM chatbots, AI workflows and full-stack platforms with React, TypeScript, Node.js and Python." />
-    <meta property="og:image" content="https://rickychen930.cloud/media/flow/hero-silicon-dawn.jpg" />
+    <meta property="og:image" content="https://rickychen930.cloud/media/studio/ricky-portrait.webp" />
     <meta property="og:url" content="https://rickychen930.cloud/" />
     <meta property="og:site_name" content="Ricky Chen" />
     
@@ -46,7 +46,7 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content="Ricky Chen — Software Engineer · AI &amp; Full-Stack Developer, Sydney" />
     <meta property="twitter:description" content="Sydney-based software engineer and Master of AI candidate (UTS). Ex-Samsung R&amp;D. Builds LLM chatbots, AI workflows and full-stack platforms with React, TypeScript, Node.js and Python." />
-    <meta property="twitter:image" content="https://rickychen930.cloud/media/flow/hero-silicon-dawn.jpg" />
+    <meta property="twitter:image" content="https://rickychen930.cloud/media/studio/ricky-portrait.webp" />
     
     <!-- Additional Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes" />
@@ -56,7 +56,17 @@
     <meta name="format-detection" content="telephone=no" />
     
     <!-- Fonts are self-hosted: see src/styles/design-tokens.css -->
-    <link rel="preload" as="image" href="%PUBLIC_URL%/media/studio/ricky-cutout.webp" fetchpriority="high" />
+    <script>
+      /* Only the home page shows the portrait, so only preload it there */
+      if (location.pathname === "/") {
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.href = "%PUBLIC_URL%/media/studio/ricky-cutout.webp";
+        l.fetchPriority = "high";
+        document.head.appendChild(l);
+      }
+    </script>
     
     <!-- App Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />

@@ -7,6 +7,7 @@ Panduan cepat untuk setup dan troubleshooting PM2 dan Nginx.
 ### File: `backend/ecosystem.config.js`
 
 **Perbaikan yang dilakukan:**
+
 - ✅ Path script menggunakan absolute path dengan `path.join(__dirname, ...)`
 - ✅ Log files menggunakan absolute path
 - ✅ Added `kill_timeout`, `wait_ready`, `listen_timeout` untuk stabilitas
@@ -67,6 +68,7 @@ pm2 save
 ### File: `nginx.conf`
 
 **Fitur:**
+
 - ✅ HTTP to HTTPS redirect
 - ✅ SSL/TLS configuration dengan security headers
 - ✅ Reverse proxy ke backend (port 4000)
@@ -126,6 +128,7 @@ sudo tail -f /var/log/nginx/rickychen930.cloud.access.log
 ### PM2 Issues
 
 **Application tidak start:**
+
 ```bash
 # Check logs
 pm2 logs website-backend --lines 50
@@ -141,6 +144,7 @@ cat backend/ecosystem.config.js
 ```
 
 **Application crash loop:**
+
 ```bash
 # Check error logs
 tail -f backend/logs/pm2-error.log
@@ -154,6 +158,7 @@ bash pm2-setup.sh start
 ```
 
 **Port already in use:**
+
 ```bash
 # Check what's using port 4000
 sudo lsof -i :4000
@@ -167,6 +172,7 @@ sudo kill -9 <PID>
 ### Nginx Issues
 
 **502 Bad Gateway:**
+
 ```bash
 # Check if backend is running
 pm2 status
@@ -182,6 +188,7 @@ sudo tail -f /var/log/nginx/rickychen930.cloud.error.log
 ```
 
 **SSL Certificate errors:**
+
 ```bash
 # Check certificate
 sudo certbot certificates
@@ -194,6 +201,7 @@ sudo ls -la /etc/letsencrypt/live/rickychen930.cloud/
 ```
 
 **Nginx configuration test fails:**
+
 ```bash
 # Test configuration
 sudo nginx -t
@@ -228,4 +236,3 @@ sudo nginx -T | grep -A 5 -B 5 error
 - PM2 Documentation: https://pm2.keymetrics.io/docs/usage/quick-start/
 - Nginx Documentation: https://nginx.org/en/docs/
 - Let's Encrypt: https://letsencrypt.org/docs/
-

@@ -1,14 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { RevealMedia } from "@/components/motion/RevealMedia/RevealMedia";
-import type { FlowMediaItem } from "@/config/flowMedia";
+import type { Photo } from "@/config/projectMedia";
 import type { Project } from "@/types/domain";
 import { PROJECT_CATEGORY_LABEL } from "@/config/site-defaults";
 import styles from "./WorkCard.module.css";
 
 interface WorkCardProps {
   project: Project;
-  plate: FlowMediaItem;
+  photo: Photo;
   /** Frame shape; parent grids alternate these for rhythm */
   shape?: "portrait" | "landscape" | "square";
   className?: string;
@@ -18,7 +18,7 @@ const yearOf = (d?: string) => (d ? new Date(d).getFullYear() : "");
 
 export const WorkCard: React.FC<WorkCardProps> = ({
   project,
-  plate,
+  photo,
   shape = "portrait",
   className,
 }) => (
@@ -33,10 +33,9 @@ export const WorkCard: React.FC<WorkCardProps> = ({
     >
       <div className={styles.mediaWrap}>
         <RevealMedia
-          item={plate}
+          photo={photo}
           frameClassName={styles[shape]}
           parallax={14}
-          play="hover"
         />
         <span className={styles.view} aria-hidden="true">
           View case study →

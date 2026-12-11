@@ -4,13 +4,13 @@ Panduan lengkap tentang apa yang dilakukan di **local** dan apa yang dilakukan d
 
 ## 📍 Ringkasan
 
-| Tugas | Lokasi | Keterangan |
-|-------|--------|------------|
-| Build aplikasi | **Local** | Build frontend & backend |
-| Upload files | **Local → Server** | Menggunakan SCP/SFTP |
-| PM2 Setup | **Server (SSH)** | Setup dan start PM2 |
-| Nginx Setup | **Server (SSH)** | Setup Nginx config |
-| SSL Certificate | **Server (SSH)** | Install Let's Encrypt |
+| Tugas           | Lokasi             | Keterangan               |
+| --------------- | ------------------ | ------------------------ |
+| Build aplikasi  | **Local**          | Build frontend & backend |
+| Upload files    | **Local → Server** | Menggunakan SCP/SFTP     |
+| PM2 Setup       | **Server (SSH)**   | Setup dan start PM2      |
+| Nginx Setup     | **Server (SSH)**   | Setup Nginx config       |
+| SSL Certificate | **Server (SSH)**   | Install Let's Encrypt    |
 
 ---
 
@@ -35,6 +35,7 @@ npm run backend:build      # Backend
 ### 1.2 Siapkan File untuk Upload
 
 Pastikan file-file ini siap:
+
 - ✅ `build/` (folder hasil build frontend)
 - ✅ `backend/dist/` (folder hasil build backend)
 - ✅ `backend/ecosystem.config.js`
@@ -138,6 +139,7 @@ pm2 startup  # Setup auto-start on boot
 ```
 
 **Verifikasi PM2:**
+
 ```bash
 # Check status
 pm2 status
@@ -206,6 +208,7 @@ sudo tail -f /var/log/nginx/rickychen930.cloud.error.log
 ## 🔄 Workflow Lengkap (Quick Reference)
 
 ### Di Local:
+
 ```bash
 # 1. Build
 npm run build:all
@@ -218,6 +221,7 @@ scp package.json package-lock.json .env nginx.conf pm2-setup.sh nginx-setup.sh r
 ```
 
 ### Di Server (SSH):
+
 ```bash
 # 1. SSH ke server
 ssh root@rickychen930.cloud
@@ -249,6 +253,7 @@ sudo certbot --nginx -d rickychen930.cloud -d www.rickychen930.cloud
 ## 📝 Checklist Deployment
 
 ### ✅ Di Local:
+
 - [ ] Code sudah di-commit dan push ke repository
 - [ ] Build frontend: `npm run build`
 - [ ] Build backend: `npm run backend:build`
@@ -256,6 +261,7 @@ sudo certbot --nginx -d rickychen930.cloud -d www.rickychen930.cloud
 - [ ] Upload semua file ke server
 
 ### ✅ Di Server (via SSH):
+
 - [ ] File sudah ter-upload dengan benar
 - [ ] Install dependencies: `npm ci --omit=dev --legacy-peer-deps` (atau `npm install --omit=dev --legacy-peer-deps` jika tidak ada package-lock.json)
 - [ ] PM2 installed: `npm install -g pm2`
@@ -271,6 +277,7 @@ sudo certbot --nginx -d rickychen930.cloud -d www.rickychen930.cloud
 ## 🔧 Update Deployment (Setelah Perubahan Code)
 
 ### Di Local:
+
 ```bash
 # 1. Build ulang
 npm run build:all
@@ -281,6 +288,7 @@ scp -r backend/dist root@rickychen930.cloud:/root/website-ts/backend/
 ```
 
 ### Di Server (SSH):
+
 ```bash
 # 1. SSH ke server
 ssh root@rickychen930.cloud
@@ -308,6 +316,7 @@ pm2 restart website-backend
 ## 🆘 Troubleshooting
 
 ### Tidak bisa SSH ke server?
+
 ```bash
 # Check koneksi
 ping rickychen930.cloud
@@ -317,6 +326,7 @@ ssh -v root@rickychen930.cloud
 ```
 
 ### File tidak ter-upload?
+
 ```bash
 # Check permission
 ls -la /root/website-ts/
@@ -326,6 +336,7 @@ df -h
 ```
 
 ### PM2 tidak start di server?
+
 ```bash
 # Check logs
 pm2 logs website-backend
@@ -357,8 +368,8 @@ website-ts/
 ```
 
 **File yang TIDAK perlu di-upload:**
+
 - `node_modules/` (install di server dengan `npm ci`)
 - `src/` (sudah di-build jadi `dist/` dan `build/`)
 - `.git/`
 - File development lainnya
-

@@ -1,13 +1,10 @@
 import React from "react";
 import { FAQS } from "@/data/home";
-import { useProfile } from "@/contexts";
 import { scrollToSection } from "@/utils/scrollToSection";
 import { RevealWords } from "@/components/motion/RevealWords/RevealWords";
 import styles from "./FaqSection.module.css";
 
 export const FaqSection: React.FC = () => {
-  const { profile } = useProfile();
-
   return (
     <section
       id="faq"
@@ -21,7 +18,7 @@ export const FaqSection: React.FC = () => {
           </h2>
           <div className={styles.note}>
             <img
-              src={profile?.avatarUrl}
+              src="/media/studio/avatar.webp"
               loading="lazy"
               alt=""
               width={56}

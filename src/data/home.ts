@@ -173,3 +173,17 @@ export const FAQS: readonly Faq[] = [
       "Send a few lines about the role or project. I'll reply by email with the next step.",
   },
 ];
+
+/** Marquee ribbon: the stack I ship with */
+export const STACK_NAMES = [
+  "Python",
+  "TypeScript",
+  "React",
+  "Node.js",
+  "LLMs",
+  "Prompt engineering",
+  "MongoDB",
+  "SQL",
+  "Docker",
+  "REST APIs",
+] as const;

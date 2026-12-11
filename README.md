@@ -112,12 +112,10 @@ To analyze bundle size after a production build: `npm run build && npm run analy
 
 Semua dokumentasi tersedia di folder [`docs/`](./docs/):
 
-- [Project Structure](./docs/PROJECT_STRUCTURE.md) - Struktur proyek dan arsitektur lengkap
 - [Deployment Guide](./docs/DEPLOYMENT.md) - Panduan lengkap deployment
 - [Deployment Workflow](./docs/DEPLOYMENT_WORKFLOW.md) - Workflow deployment
 - [PM2 & Nginx Setup](./docs/PM2_NGINX_SETUP.md) - Konfigurasi PM2 dan Nginx
 - [Troubleshooting Cache](./docs/TROUBLESHOOTING_CACHE.md) - Solusi jika tampilan masih lama setelah deploy
-- [Changelog](./docs/CHANGELOG.md) - Riwayat perubahan
 - [Environment Variables](./config/env.example) - Contoh konfigurasi environment
 
 Lihat [docs/README.md](./docs/README.md) untuk daftar lengkap dokumentasi.

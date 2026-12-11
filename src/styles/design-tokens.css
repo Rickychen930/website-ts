@@ -43,11 +43,8 @@
 
   /* Accents — greys only */
   --accent-1: #3d3d3d;
-  --accent-2: #555;
-  --accent-3: #6a6a6a;
   --accent-4: #808080;
   --accent-glow: rgba(16, 16, 16, 0.08);
-  --accent-glow-2: rgba(16, 16, 16, 0.05);
   --hl-gradient: linear-gradient(100deg, #8b8b86 0%, #4c4c49 100%);
   --surface-gradient: linear-gradient(155deg, #fff 0%, #fbfbfa 45%, #e7e7e3 100%);
   --paper-gradient: linear-gradient(180deg, #f4f4f2 0%, #e8e8e4 50%, #f2f2f0 100%);
@@ -68,7 +65,6 @@
   /* Glass */
   --glass-fill: rgba(16, 16, 16, 0.05);
   --glass-fill-strong: rgba(251, 251, 250, 0.88);
-  --glass-nav: rgba(251, 251, 250, 0.88);
   --glass-border: rgba(16, 16, 16, 0.12);
   --glass-blur: blur(20px) saturate(100%);
 
@@ -99,10 +95,8 @@
   --media-glass: rgba(16, 16, 16, 0.45);
   --nav-glass: rgba(8, 8, 8, 0.82);
   --media-glass-border: rgba(251, 251, 250, 0.26);
-  --media-glow: rgba(251, 251, 250, 0.35);
   --media-accent-ring: rgba(251, 251, 250, 0.28);
   --media-vignette: rgba(8, 8, 8, 0.55);
-  --media-text-shadow: rgba(8, 8, 8, 0.5);
 
   /* Hero canvas — fixed in both themes */
   --hero-canvas: radial-gradient(
@@ -118,10 +112,6 @@
   --hero-card-soft: #ececea;
 
   /* Placeholder plates (shown until Google Flow media is dropped in) */
-  --plate-infra: linear-gradient(160deg, #5c5c5c 0%, #2a2a2a 55%, #0c0c0c 100%);
-  --plate-hardware: linear-gradient(160deg, #757575 0%, #3a3a3a 55%, #101010 100%);
-  --plate-signal: linear-gradient(160deg, #4a4a4a 0%, #262626 55%, #0a0a0a 100%);
-  --plate-city: linear-gradient(160deg, #686868 0%, #333 55%, #141414 100%);
 
   /* Spacing — 4px base */
   --space-1: 4px;
@@ -137,8 +127,6 @@
   --space-11: 80px;
   --space-12: 96px;
   --space-13: 128px;
-  --space-14: 160px;
-  --space-15: 192px;
   --section-y: clamp(72px, 9vw, 128px);
 
   /* Radius */
@@ -146,19 +134,15 @@
   --radius-md: 9999px; /* buttons, chips */
   --radius-lg: 18px; /* cards, plates */
   --radius-xl: 22px; /* section canvases */
-  --radius-nav: 18px;
   --radius-full: 9999px;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
   --shadow-md: 0 24px 60px -32px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 40px var(--accent-glow);
-  --shadow-glow-2: 0 0 40px var(--accent-glow-2);
 
   /* Motion */
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-reveal: cubic-bezier(0.16, 0.8, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur-fast: 0.24s;
   --dur-med: 0.52s;
@@ -167,10 +151,8 @@
   --press-scale: 0.97;
 
   /* Z-index */
-  --z-base: 0;
   --z-raised: 10;
   --z-nav: 100;
-  --z-modal: 200;
   --z-curtain: 300;
   --z-cursor: 999;
 
@@ -190,7 +172,6 @@
   --text-md: 1rem;
   --text-lg: 1.2rem;
   --text-xl: clamp(1.5rem, 2.4vw, 2rem);
-  --text-2xl: clamp(2.1rem, 4.4vw, 3.75rem);
   --text-3xl: clamp(2.6rem, 7vw, 6.25rem);
   --tracking-label: 0.14em;
 }
@@ -219,11 +200,8 @@
 
   /* Accents — greys only */
   --accent-1: #d4d4d4;
-  --accent-2: #bdbdbd;
-  --accent-3: #a3a3a3;
   --accent-4: #8f8f8f;
   --accent-glow: rgba(246, 246, 244, 0.08);
-  --accent-glow-2: rgba(246, 246, 244, 0.05);
   --hl-gradient: linear-gradient(100deg, #e4e4e0 0%, #7c7c78 100%);
   --surface-gradient: linear-gradient(155deg, #272727 0%, #1b1b1b 50%, #121212 100%);
   --paper-gradient: linear-gradient(180deg, #101010 0%, #171717 50%, #101010 100%);
@@ -245,7 +223,6 @@
   /* Glass */
   --glass-fill: rgba(246, 246, 244, 0.05);
   --glass-fill-strong: rgba(25, 25, 25, 0.9);
-  --glass-nav: rgba(25, 25, 25, 0.9);
   --glass-border: rgba(246, 246, 244, 0.12);
   --glass-blur: blur(20px) saturate(100%);
 

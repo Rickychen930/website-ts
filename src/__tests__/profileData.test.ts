@@ -3,10 +3,9 @@ import fs from "fs";
 import path from "path";
 import { PROFILE } from "@/data/profile";
 import { PROJECT_CATEGORY_LABEL } from "@/config/site-defaults";
-import { FLOW_MEDIA, PROJECT_SITE_PLATES } from "@/config/flowMedia";
+import { PAGE_PHOTOS, photoForProject } from "@/config/projectMedia";
+import { WORK_FEATURES } from "@/data/home";
 import { siteProfile } from "../../backend/src/data/siteProfile";
-
-const MEDIA_DIR = path.resolve(__dirname, "../../public/media/flow");
 
 describe("portfolio content (src/data/profile.ts)", () => {
   test("every project has a unique id and the fields the UI renders", () => {
@@ -38,29 +37,26 @@ describe("portfolio content (src/data/profile.ts)", () => {
   });
 });
 
-describe("media manifest", () => {
-  const plates = [...Object.values(FLOW_MEDIA), ...PROJECT_SITE_PLATES].filter(
-    (item) => item.kind === "video",
-  );
+describe("project photos", () => {
+  const photos = Array.from(
+    new Set([
+      ...PROFILE.projects.map((p) => photoForProject(p.id, p.title).src),
+      ...Object.values(PAGE_PHOTOS).map((p) => p.src),
+      ...WORK_FEATURES.map((w) => w.image),
+    ]),
+  ).map((src) => path.join("public", src));
+  const root = path.resolve(__dirname, "../..");
 
-  test.each(Array.from(new Set(plates.map((p) => p.id))))(
-    "%s has its video and poster in public/media/flow",
-    (id) => {
-      expect(fs.existsSync(path.join(MEDIA_DIR, `${id}.mp4`))).toBe(true);
-      expect(fs.existsSync(path.join(MEDIA_DIR, `${id}.jpg`))).toBe(true);
-    },
-  );
-});
+  test("every photo exists on disk", () => {
+    expect(photos.filter((f) => !fs.existsSync(path.join(root, f)))).toEqual(
+      [],
+    );
+  });
 
-describe("media is committable", () => {
-  test("no file in public/media/flow matches .gitignore", () => {
-    // e.g. `*key*` (secrets) once swallowed atlas-keyboard.mp4, so it never
-    // reached production even though it existed on disk
-    const files = fs
-      .readdirSync(MEDIA_DIR)
-      .map((f) => path.join("public/media/flow", f));
-    const res = spawnSync("git", ["check-ignore", ...files], {
-      cwd: path.resolve(__dirname, "../.."),
+  test("no photo matches .gitignore", () => {
+    // e.g. `*key*` (secrets) once swallowed a file named *-keyboard
+    const res = spawnSync("git", ["check-ignore", ...photos], {
+      cwd: root,
       encoding: "utf8",
     });
     expect(res.stdout.trim().split("\n").filter(Boolean)).toEqual([]);

@@ -6,16 +6,16 @@ Dokumen referensi utama proyek **website-ts**: portfolio fullstack Ricky Chen de
 
 ## Ringkasan
 
-| Aspek             | Detail                                                         |
-| ----------------- | -------------------------------------------------------------- |
-| **Nama**          | `website-ts`                                                   |
-| **Tipe**          | Portfolio profesional + Admin CMS (konten saja)                |
-| **Publik**        | Home, Projects, Experience, About, Resume, Contact             |
-| **Tidak dipakai** | Learning, global search, efek dekoratif, admin job-hunt        |
-| **Frontend**      | React 19, TypeScript, React Router 7, CSS Modules              |
-| **Backend**       | Express 5, TypeScript, Mongoose, MongoDB                       |
-| **Arsitektur**    | Clean Architecture + MVC + Component-based UI                  |
-| **Tema desain**   | **Signal** — slate + sky cyan (`src/styles/design-tokens.css`) |
+| Aspek             | Detail                                                               |
+| ----------------- | -------------------------------------------------------------------- |
+| **Nama**          | `website-ts`                                                         |
+| **Tipe**          | Portfolio profesional + Admin CMS (konten saja)                      |
+| **Publik**        | Home, Projects, Experience, About, Resume, Contact                   |
+| **Tidak dipakai** | Learning, global search, efek dekoratif, admin job-hunt              |
+| **Frontend**      | React 19, TypeScript, React Router 7, CSS Modules                    |
+| **Backend**       | Express 5, TypeScript, Mongoose, MongoDB                             |
+| **Arsitektur**    | Clean Architecture + MVC + Component-based UI                        |
+| **Tema desain**   | **Paper & Ink** — hitam, putih, abu (`src/styles/design-tokens.css`) |
 
 ---
 
@@ -43,7 +43,7 @@ Dokumen referensi utama proyek **website-ts**: portfolio fullstack Ricky Chen de
 ### Prinsip pendukung
 
 - **KISS** — Satu sumber token CSS; tidak duplikasi logika fetch di banyak komponen.
-- **DRY** — `Section`, `Button`, `FlowMedia`, utility di `src/utils` dipakai ulang.
+- **DRY** — `Section`, `Button`, `RevealMedia`, utility di `src/utils` dipakai ulang.
 - **OOP (domain)** — `ProfileModel` class dengan factory `create()` dan method domain (`getFeaturedProjects`, `getSkillsByCategory`).
 - **Component-based** — Atomic UI → layout → domain → pages.
 - **Method-based** — Business logic di class method / service method, bukan inline di JSX.
@@ -56,7 +56,7 @@ Dokumen referensi utama proyek **website-ts**: portfolio fullstack Ricky Chen de
 website-ts/
 ├── src/                          # Frontend
 │   ├── components/               # Shared (SkipLinks, ThemeToggle, charts, …)
-│   ├── config/                   # flowMedia.ts, site-defaults.ts
+│   ├── config/                   # projectMedia.ts, site-defaults.ts
 │   ├── contexts/                 # ThemeContext, ProfileContext, AdminAuthContext
 │   ├── models/                   # Domain — ProfileModel
 │   ├── services/                 # ProfileService, ContactService, AdminService
@@ -80,7 +80,7 @@ website-ts/
 │   └── main.ts                   # Entry point
 ├── public/                       # Static assets, sitemap
 ├── docs/                         # Dokumentasi tambahan (deploy, audit, …)
-├── scripts/                      # seed, sitemap, css check, diagnose
+├── scripts/                      # sitemap, sync chat, css check
 ├── docker/                       # Dockerfile, compose
 └── config/                       # env.example, nginx
 ```
@@ -187,7 +187,7 @@ npm run dev                  # frontend :3000 + backend :4000
 
 - Code splitting per route
 - `loading="lazy"` + `decoding="async"` pada gambar
-- Touch target ≥ 44px di mobile (`mobile-enhancements.css`)
+- Touch target ≥ 44px di mobile (`base.css`)
 - Semantic HTML: `main`, `nav`, `section`, hierarchy heading
 - `prefers-reduced-motion` di animations & particles
 
