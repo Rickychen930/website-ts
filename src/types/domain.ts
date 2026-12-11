@@ -89,7 +89,10 @@ export interface Project {
   readonly isActive: boolean;
   readonly githubUrl?: string;
   readonly liveUrl?: string;
+  /** Real screenshot of the live project (desktop) */
   readonly imageUrl?: string;
+  /** Real screenshot on a phone, shown beside the desktop one */
+  readonly mobileImageUrl?: string;
   readonly achievements: readonly string[];
   readonly architecture?: string;
 }

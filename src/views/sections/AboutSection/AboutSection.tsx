@@ -10,7 +10,6 @@ import { Section } from "@/components/layout/Section/Section";
 import { OutlineHeading } from "@/components/motion/OutlineHeading/OutlineHeading";
 import { ScrollWords } from "@/components/motion/ScrollWords/ScrollWords";
 import { CountUp } from "@/components/motion/CountUp/CountUp";
-import { flowPoster, HARDWARE_ATLAS } from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
 import styles from "./AboutSection.module.css";
 
@@ -21,31 +20,27 @@ const DEFAULT_STATS = [
   { value: 8, suffix: "+", label: "Stacks in practice" },
 ];
 
-/** Floating "objects" around the heading — each drifts at its own speed */
+/** Floating phone shots around the heading — each drifts at its own speed */
 const OBJECTS = [
   {
-    src: flowPoster(HARDWARE_ATLAS[0]),
     cls: "objA",
     from: 70,
     to: -70,
     rot: -8,
   },
   {
-    src: flowPoster(HARDWARE_ATLAS[2]),
     cls: "objB",
     from: -40,
     to: 90,
     rot: 9,
   },
   {
-    src: flowPoster(HARDWARE_ATLAS[5]),
     cls: "objC",
     from: 90,
     to: -50,
     rot: 6,
   },
   {
-    src: flowPoster(HARDWARE_ATLAS[8]),
     cls: "objD",
     from: -60,
     to: 60,
@@ -84,6 +79,11 @@ export const AboutSection: React.FC = () => {
     offset: ["start end", "end start"],
   });
 
+  // Real mobile screenshots of the shipped sites, one per floating slot
+  const shots = (profile?.projects ?? [])
+    .map((p) => p.mobileImageUrl)
+    .filter((u): u is string => !!u);
+
   const bio =
     profile?.bio ??
     "I build across backend, mobile and web — from high-scale connected products to polished interfaces — applying a competitive-programming mindset to design, delivery and outcomes.";
@@ -113,18 +113,21 @@ export const AboutSection: React.FC = () => {
   return (
     <Section id="about">
       <div ref={stageRef} className={styles.stage}>
-        {OBJECTS.map((o) => (
-          <Floating
-            key={o.cls}
-            progress={scrollYProgress}
-            src={o.src}
-            className={styles[o.cls]}
-            from={o.from}
-            to={o.to}
-            rot={o.rot}
-            reduce={reduce}
-          />
-        ))}
+        {OBJECTS.map(
+          (o, i) =>
+            shots[i] && (
+              <Floating
+                key={o.cls}
+                progress={scrollYProgress}
+                src={shots[i]}
+                className={styles[o.cls]}
+                from={o.from}
+                to={o.to}
+                rot={o.rot}
+                reduce={reduce}
+              />
+            ),
+        )}
 
         <div className={styles.center}>
           <OutlineHeading>About me</OutlineHeading>

@@ -11,8 +11,6 @@ import { resolveProjectImageSrc } from "@/utils/resolveProjectImageSrc";
 import { PROJECT_CATEGORY_LABEL } from "@/config/site-defaults";
 import styles from "./ProjectDetail.module.css";
 
-const STOCK_PHOTO = /(pexels|unsplash|pixabay)\.com/i;
-
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const Skeleton: React.FC = () => (
@@ -76,10 +74,7 @@ export const ProjectDetail: React.FC = () => {
   const next =
     projects.length > 1 ? projects[(idx + 1) % projects.length] : null;
   const nextPlate = next ? sitePlateForProject(ids, next.id, next.title) : null;
-  // Stock photos aren't real interfaces — only show genuine screenshots
-  const screenshot = STOCK_PHOTO.test(project.imageUrl ?? "")
-    ? undefined
-    : resolveProjectImageSrc(project.imageUrl);
+  const screenshot = resolveProjectImageSrc(project.mobileImageUrl);
   const start = new Date(project.startDate).getFullYear();
   const end = project.endDate ? new Date(project.endDate).getFullYear() : null;
 
@@ -145,13 +140,14 @@ export const ProjectDetail: React.FC = () => {
       <div className={styles.plateWrap}>
         <RevealMedia
           item={plate}
+          srcOverride={project.imageUrl}
           frameClassName={styles.plate}
           parallax={22}
           priority
           delay={0.8}
         />
         <p className={styles.plateCaption}>
-          {plate.title} — {plate.subtitle}
+          {project.title} — {PROJECT_CATEGORY_LABEL[project.category]}
         </p>
       </div>
 
@@ -185,7 +181,7 @@ export const ProjectDetail: React.FC = () => {
           )}
 
           {screenshot && (
-            <Block label="Interface">
+            <Block label="On mobile">
               <figure className={styles.shot}>
                 <img
                   src={screenshot}
@@ -240,7 +236,11 @@ export const ProjectDetail: React.FC = () => {
       {next && nextPlate && next.id !== project.id && (
         <Link to={`/projects/${next.id}`} className={styles.next}>
           <div className={styles.nextMedia} aria-hidden="true">
-            <FlowMedia item={nextPlate} showPendingLabel={false} />
+            <FlowMedia
+              item={nextPlate}
+              srcOverride={next.imageUrl}
+              showPendingLabel={false}
+            />
           </div>
           <div className={styles.nextScrim} aria-hidden="true" />
           <div className={styles.nextInner}>

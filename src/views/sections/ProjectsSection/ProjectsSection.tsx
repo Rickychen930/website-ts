@@ -56,12 +56,14 @@ export const ProjectsSection: React.FC = () => {
                   <span className={styles.shotA}>
                     <FlowMedia
                       item={sitePlateForProject(ids, project.id, project.title)}
+                      srcOverride={project.imageUrl}
                       showPendingLabel={false}
                     />
                   </span>
                   <span className={styles.shotB}>
                     <FlowMedia
                       item={sitePlateFor(i + 4)}
+                      srcOverride={project.mobileImageUrl}
                       showPendingLabel={false}
                     />
                   </span>

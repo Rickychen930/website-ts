@@ -164,7 +164,11 @@ export const Projects: React.FC = () => {
                       {new Date(project.startDate).getFullYear()}
                     </span>
                     <span className={styles.thumb} aria-hidden="true">
-                      <FlowMedia item={plate} showPendingLabel={false} />
+                      <FlowMedia
+                        item={plate}
+                        srcOverride={project.imageUrl}
+                        showPendingLabel={false}
+                      />
                     </span>
                     <span className={styles.rowTitle}>{project.title}</span>
                     <span className={styles.rowMeta}>

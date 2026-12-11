@@ -37,6 +37,11 @@
   transition: transform var(--dur-slow) var(--ease-arch);
 }
 
+/* Real site screenshots: keep the top of the page (hero + nav) in frame */
+.asset[src*="/images/projects/"] {
+  object-position: top center;
+}
+
 /* Placeholder plates by theme */
 .infra {
   background: var(--plate-infra);

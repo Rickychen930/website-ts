@@ -7,32 +7,12 @@ import {
   useTransform,
 } from "@/lib/motion";
 import { Button } from "@/components/ui/Button/Button";
-import {
-  flowPoster,
-  FLOW_MEDIA,
-  HARDWARE_ATLAS,
-  type FlowMediaItem,
-} from "@/config/flowMedia";
 import { useProfile } from "@/contexts";
 import styles from "./HeroSection.module.css";
 
 const RESUME_PDF = "/Ricky-Chen-Resume-2026.pdf";
 const AVATAR = "/logo512.png";
 const HIGHLIGHTS = ["Ex-Samsung R&D", "MSc AI · UTS · GPA 6.63/7"];
-
-/** Colourful strip under the headline — posters only, so it stays light */
-const STRIP: readonly FlowMediaItem[] = [
-  FLOW_MEDIA.heroCircuit,
-  HARDWARE_ATLAS[0],
-  FLOW_MEDIA.serverHall,
-  HARDWARE_ATLAS[1],
-  FLOW_MEDIA.aiChip,
-  HARDWARE_ATLAS[3],
-  FLOW_MEDIA.neuralNet,
-  HARDWARE_ATLAS[5],
-  FLOW_MEDIA.sydneyOnline,
-  HARDWARE_ATLAS[7],
-];
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -60,6 +40,10 @@ const LinkedInIcon = () => (
 export const HeroSection: React.FC = () => {
   const { profile } = useProfile();
   const reduce = useReducedMotion();
+  // Endless strip of real screenshots from the shipped sites
+  const strip = (profile?.projects ?? [])
+    .filter((p) => p.imageUrl)
+    .slice(0, 10);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -193,9 +177,9 @@ export const HeroSection: React.FC = () => {
         <div className={styles.track}>
           {[0, 1].map((copy) => (
             <ul key={copy} className={styles.run}>
-              {STRIP.map((item) => (
-                <li key={`${copy}-${item.id}`} className={styles.tile}>
-                  <img src={flowPoster(item)} alt="" loading="lazy" />
+              {strip.map((p) => (
+                <li key={`${copy}-${p.id}`} className={styles.tile}>
+                  <img src={p.imageUrl} alt="" loading="lazy" />
                 </li>
               ))}
             </ul>

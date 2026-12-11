@@ -34,6 +34,7 @@ export const WorkCard: React.FC<WorkCardProps> = ({
       <div className={styles.mediaWrap}>
         <RevealMedia
           item={plate}
+          srcOverride={project.imageUrl}
           frameClassName={styles[shape]}
           parallax={14}
           play="hover"

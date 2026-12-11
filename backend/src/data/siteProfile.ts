@@ -251,6 +251,8 @@ export const siteProfile = {
       ],
       category: "ai",
       startDate: "2026-01-31",
+      imageUrl: "/images/projects/project-kobi-assistant.jpg",
+      mobileImageUrl: "/images/projects/project-kobi-assistant-m.jpg",
       isActive: true,
       liveUrl: "https://rickychen930.cloud",
       achievements: [
@@ -279,8 +281,6 @@ export const siteProfile = {
       startDate: "2023-05-01",
       endDate: "2024-05-31",
       isActive: false,
-      imageUrl:
-        "https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
       achievements: [
         "SmartThings TV plugin features: device discovery, remote commands and live status",
         "Reliable device-to-TV communication and integration flows in production",
@@ -308,8 +308,8 @@ export const siteProfile = {
       startDate: "2025-01-01",
       isActive: true,
       liveUrl: "https://www.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      imageUrl: "/images/projects/project-architech.jpg",
+      mobileImageUrl: "/images/projects/project-architech-m.jpg",
       achievements: [
         "Production studio site on React, TypeScript, Express and MongoDB — owned from design to deployment",
         "Validated enquiry flow backed by REST APIs, with local SEO, accessibility and performance built in",
@@ -343,8 +343,8 @@ export const siteProfile = {
       startDate: "2025-12-01",
       isActive: true,
       liveUrl: "https://jbitservices.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-jb-it.jpg",
+      mobileImageUrl: "/images/projects/project-jb-it-m.jpg",
       achievements: [
         "Service pages and enquiry pathways for an Australian IT services business",
         "Containerised deployment with Docker, Nginx and GitHub Actions",
@@ -375,8 +375,8 @@ export const siteProfile = {
       startDate: "2025-06-01",
       isActive: true,
       liveUrl: "https://daily-mate.cloud/",
-      imageUrl:
-        "https://images.pexels.com/photos/4145243/pexels-photo-4145243.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-daily-mate.jpg",
+      mobileImageUrl: "/images/projects/project-daily-mate-m.jpg",
       achievements: [
         "Unified modules: tasks, mood & insights, journal, goals & habits, finance, health, quick notes, weekly view, and shareable summary cards",
         "Cross-domain analytics linking mood, spending, habits, and health with automation to reduce manual input",
@@ -404,8 +404,6 @@ export const siteProfile = {
       startDate: "2022-01-01",
       endDate: "2022-06-30",
       isActive: false,
-      imageUrl:
-        "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=800&fit=crop&auto=format",
       achievements: [
         "Implemented real-time license plate recognition using OpenCV",
         "Integrated computer vision with embedded systems",
@@ -430,8 +428,6 @@ export const siteProfile = {
       startDate: "2023-01-01",
       endDate: "2023-05-31",
       isActive: false,
-      imageUrl:
-        "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=800&fit=crop&auto=format",
       achievements: [
         "Game-based lessons for learning Sundanese script",
         "Published as a research paper",
@@ -458,8 +454,8 @@ export const siteProfile = {
       startDate: "2025-10-01",
       isActive: true,
       liveUrl: "https://giftforyou-idn.cloud",
-      imageUrl:
-        "https://images.pexels.com/photos/4389986/pexels-photo-4389986.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-1.jpg",
+      mobileImageUrl: "/images/projects/project-1-m.jpg",
       achievements: [
         "Live e-commerce store for an Indonesian florist — catalogue, ordering and promotions",
         "Authenticated admin for products, orders and seasonal campaigns",
@@ -488,8 +484,6 @@ export const siteProfile = {
       startDate: "2025-11-01",
       isActive: true,
       liveUrl: "https://christina-sings4you.com.au",
-      imageUrl:
-        "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800&h=800&fit=crop&auto=format",
       achievements: [
         "Live branding and booking site for a Sydney vocalist, delivered end to end",
         "Clear packages and enquiry flow for weddings and corporate events",
@@ -511,8 +505,8 @@ export const siteProfile = {
       startDate: "2025-09-01",
       isActive: true,
       liveUrl: "https://mymemora.cloud/",
-      imageUrl:
-        "https://images.pexels.com/photos/317155/pexels-photo-317155.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-memora.jpg",
+      mobileImageUrl: "/images/projects/project-memora-m.jpg",
       achievements: [
         "Brand-forward landing and product narrative for a moments-focused experience",
         "Clear positioning for Gen-Z and millennial audiences seeking simple, beautiful memory keeping",
@@ -533,8 +527,6 @@ export const siteProfile = {
       startDate: "2022-02-01",
       endDate: "2022-12-31",
       isActive: false,
-      imageUrl:
-        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=800&fit=crop&auto=format",
       achievements: [
         "Real-time soil monitoring from IoT sensors",
         "Remote equipment control from the app",
@@ -560,8 +552,6 @@ export const siteProfile = {
       startDate: "2022-02-01",
       endDate: "2022-12-31",
       isActive: false,
-      imageUrl:
-        "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=800&fit=crop&auto=format",
       achievements: [
         "Real-time location sharing with trusted contacts",
         "Emergency SOS that broadcasts the user's location",
@@ -580,8 +570,6 @@ export const siteProfile = {
       startDate: "2022-02-01",
       endDate: "2022-12-31",
       isActive: false,
-      imageUrl:
-        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&h=800&fit=crop&auto=format",
       achievements: [
         "Interactive photography tutorial app with video and step-by-step guides (Apple Developer Academy)",
         "Engaging learning UI and community-oriented feature patterns",
@@ -599,8 +587,6 @@ export const siteProfile = {
       startDate: "2022-01-01",
       endDate: "2022-06-30",
       isActive: false,
-      imageUrl:
-        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&h=800&fit=crop&auto=format",
       achievements: [
         "Built custom hardware solution for smart lighting",
         "Implemented wireless control via Bluetooth",
@@ -620,8 +606,6 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://gardening.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/1410232/pexels-photo-1410232.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
       achievements: [
         "Service-area storytelling and responsive layouts",
         "Build-time SEO for fast static delivery",
@@ -648,8 +632,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://eventdecor.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-event.jpg",
+      mobileImageUrl: "/images/projects/project-wa-event-m.jpg",
       achievements: [
         "Gallery-led layouts and motion-driven section reveals",
         "Responsive imagery and build-time SEO",
@@ -678,8 +662,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://electrician.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/8090142/pexels-photo-8090142.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-electrician.jpg",
+      mobileImageUrl: "/images/projects/project-wa-electrician-m.jpg",
       achievements: [
         "Service highlights and conversion-oriented CTAs",
         "Mobile UX (drawers, toasts) with Lucide icons",
@@ -706,8 +690,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://dental.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-dental.jpg",
+      mobileImageUrl: "/images/projects/project-wa-dental-m.jpg",
       achievements: [
         "Service storytelling with healthcare-appropriate tone",
         "Framer Motion and Phosphor icons",
@@ -728,8 +712,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://cleaning.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/4239036/pexels-photo-4239036.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-cleaning.jpg",
+      mobileImageUrl: "/images/projects/project-wa-cleaning-m.jpg",
       achievements: [
         "Service packaging with booking/contact CTAs",
         "Responsive sections and build-time SEO",
@@ -749,8 +733,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://bakery.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/1070893/pexels-photo-1070893.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-bakery.jpg",
+      mobileImageUrl: "/images/projects/project-wa-bakery-m.jpg",
       achievements: [
         "Multi-step order wizard with availability integration",
         "Token-gated admin orders in demo",
@@ -770,8 +754,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://bridal.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/2959196/pexels-photo-2959196.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-bridal.jpg",
+      mobileImageUrl: "/images/projects/project-wa-bridal-m.jpg",
       achievements: [
         "Collection grids with accessible modals",
         "Motion-driven sections and responsive imagery",
@@ -797,8 +781,6 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://fashion.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/6476588/pexels-photo-6476588.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
       achievements: [
         "Multi-step appointment wizard with API-backed slots",
         "Lookbook, featured looks, bento blocks",
@@ -828,8 +810,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://photography.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/212372/pexels-photo-212372.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-photo.jpg",
+      mobileImageUrl: "/images/projects/project-wa-photo-m.jpg",
       achievements: [
         "Booking wizard with calendar export",
         "Portfolio sets, gallery, testimonials",
@@ -857,8 +839,6 @@ export const siteProfile = {
       startDate: "2026-04-07",
       isActive: true,
       liveUrl: "https://tropicalacaisydney.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=1200",
       achievements: [
         "Responsive tropical UI with mobile sticky CTA",
         "Menu, gallery, reviews, Maps embed",
@@ -888,8 +868,6 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://homes-feel.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/1648771/pexels-photo-1648771.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
       achievements: [
         "Listings and detail pages with booking availability",
         "Booking and contact flows with admin dashboard",
@@ -919,8 +897,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://flowline.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/8005394/pexels-photo-8005394.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-flowline.jpg",
+      mobileImageUrl: "/images/projects/project-wa-flowline-m.jpg",
       achievements: [
         "Booking wizard with availability and issue photo upload",
         "Admin dashboard with calendar export",
@@ -947,8 +925,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://cuore.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-cuore.jpg",
+      mobileImageUrl: "/images/projects/project-wa-cuore-m.jpg",
       achievements: [
         "Visual menu, gallery, and journal content",
         "Reservations with staff admin",
@@ -977,8 +955,8 @@ export const siteProfile = {
       startDate: "2026-04-08",
       isActive: true,
       liveUrl: "https://makeup.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/3762878/pexels-photo-3762878.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-makeup.jpg",
+      mobileImageUrl: "/images/projects/project-wa-makeup-m.jpg",
       achievements: [
         "Booking wizard with live summary",
         "Service modal and mobile rails",
@@ -1007,8 +985,8 @@ export const siteProfile = {
       startDate: "2026-04-07",
       isActive: true,
       liveUrl: "https://kalsoncahill.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/2074130/pexels-photo-2074130.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      imageUrl: "/images/projects/project-wa-kals.jpg",
+      mobileImageUrl: "/images/projects/project-wa-kals-m.jpg",
       achievements: [
         "Lenis + GSAP + Framer Motion",
         "Menu, reviews, maps, booking patterns",
@@ -1036,8 +1014,8 @@ export const siteProfile = {
       startDate: "2026-04-07",
       isActive: true,
       liveUrl: "https://washmyride.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/3354648/pexels-photo-3354648.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      imageUrl: "/images/projects/project-wa-wash.jpg",
+      mobileImageUrl: "/images/projects/project-wa-wash-m.jpg",
       achievements: [
         "Service tiers and gallery/testimonials",
         "Maps and social patterns",
@@ -1065,8 +1043,8 @@ export const siteProfile = {
       startDate: "2026-04-07",
       isActive: true,
       liveUrl: "https://kogarahautomotive.web-architech.com.au",
-      imageUrl:
-        "https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
+      imageUrl: "/images/projects/project-wa-kogarah-auto.jpg",
+      mobileImageUrl: "/images/projects/project-wa-kogarah-auto-m.jpg",
       achievements: [
         "Multi-page flow with call and WhatsApp",
         "Local SEO meta and static build",
@@ -1389,6 +1367,6 @@ export const siteProfile = {
     },
   ],
   testimonials: [],
-  createdAt: "2026-10-21T11:41:59.954Z",
-  updatedAt: "2026-10-21T11:41:59.955Z",
+  createdAt: "2026-12-11T06:43:22.507Z",
+  updatedAt: "2026-12-11T06:43:22.507Z",
 };
